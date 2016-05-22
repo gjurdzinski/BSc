@@ -30,10 +30,11 @@ if len(sys.argv) >= 7:
 else:
 	verbose = 0
 
-words = [] # words from vocab file
+words = []      # words from vocab file
 base_forms = {} # base form : its number
-tagsets = {} # tagset : its number
-connect = [] # info for connect file
+tagsets = {}    # tagset : its number
+connect = []    # info for connect file
+
 
 def create_list():
 	"""
@@ -57,7 +58,8 @@ def proceed_line(line_s, i):
 		tagsets[line_s[2]] = len(tagsets) + 1
 	tagset_nr = tagsets[line_s[2]]
 	
-	connect.append( (words[i][1], base_form_nr, tagset_nr) ) 
+	connect.append( (words[i][1], base_form_nr, tagset_nr) )
+
 
 def print_progress(i):
 	if verbose > 1 and i % 100 == 0:
@@ -76,7 +78,7 @@ def find_forms():
 
 		while words[i][0] < line_s[1]:
 			if verbose > 0:
-				sys.stderr.write("Form not found for: " + words[i][0].encode(encoding='ascii', errors='replace') + " (at " + line_s[1].encode(encoding='ascii', errors='replace') + "\n")
+				sys.stderr.write("Form not found for: " + words[i][0].encode(encoding='ascii', errors='replace') + " (at " + line_s[1].encode(encoding='ascii', errors='replace') + ")\n")
 			proceed_line([words[i][0], words[i][0], ""], i)
 			
 			i += 1
@@ -93,10 +95,16 @@ def find_forms():
 			if i == len(words):
 				break
 
+	while i < len(words):
+		proceed_line([words[i][0], words[i][0], ""], i)
+		i += 1
+		print_progress(i)
+
 	sys.stdout.write("\r" + " " * 20)
 	sys.stdout.write("\rProgress: 100%")
 	sys.stdout.flush()
 	print "\n"
+
 
 def write_files():
 	"""
@@ -109,22 +117,25 @@ def write_files():
 		for el in sorted(tagsets, key=tagsets.__getitem__):
 			t.write(el + "\n")
 	with codecs.open(connect_file, 'w', encoding='utf-8') as c:
+		print "\t\t\t", len(connect)
 		for el in sorted(connect):
 			c.write(str(el[1]) + " " + str(el[2]) + "\n")
 
+
+
 if verbose > 1:
-	print "Program started, creating list\n"
+	print "Program started, creating list"
 create_list()
 
 if verbose > 1:
-	print "List of words created, looking for forms\n"
+	print "List of words created, looking for forms"
 if verbose > 2:
-	print "\nFirst 20 elements of words list:", words[:20], "\n"
+	print "\nFirst 20 elements of words list:", words[:20]
 
 find_forms()
 
 if verbose > 2:
-	print "\nbase_forms examples:"
+	print "base_forms examples:"
 	i = 0
 	for key, value in base_forms.iteritems():
 		print "\t", key, ":", value
@@ -138,9 +149,9 @@ if verbose > 2:
 		i += 1
 		if i == 5:
 			break
-	print "connect:", connect[:20], "\n"
+	print "connect:", connect[:20]
 if verbose > 1:
-	print "Words base forms and tagsets found, writing to files\n"
+	print "Words base forms and tagsets found, writing to files"
 
 write_files()
 

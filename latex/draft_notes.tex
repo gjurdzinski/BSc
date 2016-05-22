@@ -27,7 +27,7 @@ To simplify notation for following calculations let's denote $w_i$ as $u$ and $\
 &= \text{fdiff} \cdot \frac{\partial}{\partial u_k} \left( \sum_{l=1}^n u_l v_l + b_i + \widetilde{b_j} - \log X_{ij} \right) \\
 &= \text{fdiff} \cdot v_k
 \end{align*}
-($\text{fdiff}$ as in code, $n$ is vectors dimensionality)
+($\text{fdiff}$ as in code, $n$ is vectors dimensionality)\\
 
 Now our cost function is:
 $$
@@ -43,5 +43,13 @@ Let $w_{i,k}$ be $k^{th}$ element of vector $w_i$. Then we have:
 &= \text{fdiff} \cdot (\widetilde{w_{j,k}} + \widetilde{v_{j,k}})
 \end{align*}
 (analogically for other vectors and biases)
+
+\begin{center}
+\begin{tabular}{ c || c | c }
+ & base form & tagset \\ \hline \hline
+word & $\text{fdiff} \cdot (\widetilde{w_{j,k}} + \widetilde{v_{j,k}})$ & $\text{fdiff} \cdot (\widetilde{w_{j,k}} + \widetilde{v_{j,k}})$ \\ \hline
+context & $\text{fdiff} \cdot (w_{i,k} + v_{i,k})$ & $\text{fdiff} \cdot (w_{i,k} + v_{i,k})$ \\
+\end{tabular}
+\end{center}
 
 \end{document}
