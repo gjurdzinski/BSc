@@ -65,6 +65,7 @@ char *connect_file, *base_forms_file, *tagsets_file;
 long long base_forms_size, tagsets_size;
 char *save_gradsq_bf_file, *save_gradsq_ts_file;
 long long *word_bf_ts; // 2D array, each entry consist of { base form number, tagset number }, like in connect file
+int DEBUG = 0;
 #endif
 
 
@@ -135,19 +136,21 @@ inline real check_nan(real update) {
 /* Train the GloVe model */
 void *glove_thread(void *vid) {
     long long a, b ,l1, l2;
-    long long bf1, bf2, ts1, ts2;
     long long id = *(long long*)vid;
     CREC cr;
     real diff, fdiff, temp1, temp2;
     FILE *fin;
     fin = fopen(input_file, "rb");
     fseeko(fin, (num_lines / num_threads * id) * (sizeof(CREC)), SEEK_SET); //Threads spaced roughly equally throughout file
-    cost[id]  = 0;
+    cost[id] = 0;
 
     real* W_updates1 = (real*)malloc(vector_size * sizeof(real));
     real* W_updates2 = (real*)malloc(vector_size * sizeof(real));
 
     #if GJu
+    if (DEBUG > 1) fprintf(stderr, "Glove thread %lld\n", id);
+
+    long long bf1, bf2, ts1, ts2;
     real diff2, fdiff2;
     cost2[id] = 0;
 
@@ -165,6 +168,7 @@ void *glove_thread(void *vid) {
         /* Get location of words in W & gradsq */
         l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
         l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
+        if (DEBUG > 1) fprintf(stderr, "On words %lld and %lld\n", l1, l2);
 
         /* Calculate cost, save diff for gradients */
         // cost function (from paper):
@@ -190,10 +194,12 @@ void *glove_thread(void *vid) {
         real W_updates2_sum = 0;
 
         #if GJu
-        bf1 = word_bf_ts[cr.word1 - 1LL + 0] * (vector_size + 1); // cr word indices start at 1
-        ts1 = word_bf_ts[cr.word1 - 1LL + 1] * (vector_size + 1);
-        bf2 = (word_bf_ts[cr.word2 - 1LL + 0] + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
-        ts2 = (word_bf_ts[cr.word2 - 1LL + 1] + vocab_size) * (vector_size + 1);
+        bf1 = word_bf_ts[2 * (cr.word1 - 1LL) + 0] * (vector_size + 1); // cr word indices start at 1, multiplied by 2 - each entry of word_bf_ts containt 2 long longs
+        ts1 = word_bf_ts[2 * (cr.word1 - 1LL) + 1] * (vector_size + 1);
+        bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
+        ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] + vocab_size) * (vector_size + 1);
+
+        if (DEBUG > 0) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
 
         diff2 = 0;
         for (b = 0; b < vector_size; b++) diff2 += (W_bf[b + bf1] + W_ts[b + ts1]) * (W_bf[b + bf2] + W_ts[b + ts2]);
@@ -318,6 +324,8 @@ int save_params(int nb_iter) {
     char output_file_bf[MAX_STRING_LENGTH], output_file_ts[MAX_STRING_LENGTH],
         output_file_gsq_bf[MAX_STRING_LENGTH], output_file_gsq_ts[MAX_STRING_LENGTH];
     FILE *fout_bf, *fout_ts, *fgs_bf, *fgs_ts, *fid_bf, *fid_ts;
+    char output_file2[MAX_STRING_LENGTH];
+    FILE *fout2;
     #endif
     
     if (use_binary > 0) { // Save parameters in binary file
@@ -552,6 +560,40 @@ int save_params(int nb_iter) {
         fclose(fid_ts);
         fclose(fout_ts);
         if (save_gradsq > 0) fclose(fgs_ts);
+
+        // saving word vectors (base form vector + tagset vector)
+        if (nb_iter <= 0)
+            sprintf(output_file2,"%s_2.txt",save_W_file);
+        else
+            sprintf(output_file2,"%s.%03d_2.txt",save_W_file,nb_iter);
+        fout2 = fopen(output_file2,"wb");
+        if (fout2 == NULL) {fprintf(stderr, "Unable to open file (2) %s.\n",save_W_file); return 1;}
+        fid = fopen(vocab_file, "r");
+        sprintf(format,"%%%ds",MAX_STRING_LENGTH);
+        if (fid == NULL) {fprintf(stderr, "Unable to open file %s.\n",vocab_file); return 1;}
+        for (a = 0; a < vocab_size; a++) {
+            long long bf1 = word_bf_ts[2 * a + 0] * (vector_size + 1); // cr word indices start at 1, multiplied by 2 - each entry of word_bf_ts containt 2 long longs
+            long long ts1 = word_bf_ts[2 * a + 1] * (vector_size + 1);
+            long long bf2 = (word_bf_ts[2 * a + 0] + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
+            long long ts2 = (word_bf_ts[2 * a + 1] + vocab_size) * (vector_size + 1);
+
+            if (fscanf(fid,format,word) == 0) return 1;
+            // input vocab cannot contain special <unk> keyword
+            if (strcmp(word, "<unk>") == 0) return 1;
+            fprintf(fout2, "%s",word);
+            if (model == 0) { // Save all parameters (including bias)
+                for (b = 0; b < (vector_size + 1); b++) fprintf(fout2," %lf", W_bf[bf1 + b] + W_ts[ts1 + b]);
+                for (b = 0; b < (vector_size + 1); b++) fprintf(fout2," %lf", W_bf[bf2 + b] + W_ts[ts2 + b]);
+            }
+            if (model == 1) // Save only "word" vectors (without bias)
+                for (b = 0; b < vector_size; b++) fprintf(fout2," %lf", W_bf[bf1 + b] + W_ts[ts1 + b]);
+            if (model == 2) // Save "word + context word" vectors (without bias)
+                for (b = 0; b < vector_size; b++) fprintf(fout2," %lf", W_bf[bf1 + b] + W_ts[ts1 + b] + W_bf[bf2 + b] + W_bf[ts2 + b]);
+            fprintf(fout2,"\n");
+            if (fscanf(fid,format,word) == 0) return 1; // Eat irrelevant frequency entry
+        }
+        fclose(fid);
+        fclose(fout2);
         #endif
     }
     return 0;
@@ -640,6 +682,15 @@ int main(int argc, char **argv) {
     save_W_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_gradsq_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
     int result = 0;
+
+    #if GJu
+    base_forms_file     = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    tagsets_file        = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    save_W_bf_file      = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    save_W_ts_file      = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    save_gradsq_bf_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    save_gradsq_ts_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    #endif
     
     if (argc == 1) {
         printf("GloVe: Global Vectors for Word Representation, v0.2\n");
@@ -716,6 +767,7 @@ int main(int argc, char **argv) {
         else strcpy(base_forms_file, (char *)"base_forms.txt");
         if ((i = find_arg((char *)"-tagsets-file", argc, argv)) > 0) strcpy(tagsets_file, argv[i + 1]);
         else strcpy(tagsets_file, (char *)"tagsets.txt");
+        if ((i = find_arg((char *)"-debug", argc, argv)) > 0) DEBUG = atoi(argv[i + 1]);
         #endif
         
         vocab_size = 0;
@@ -725,12 +777,14 @@ int main(int argc, char **argv) {
         fclose(fid);
 
         #if GJu
+        if (DEBUG > 0) fprintf(stderr, "Allocating memory for word_bf_ts.\n");
         long long connect_size = 0, a; // connect_size should be same as vocab_size
         a = posix_memalign((void **)&word_bf_ts, 128, 2 * vocab_size * sizeof(long long));
         if (word_bf_ts == NULL) {
             fprintf(stderr, "Error allocating memory for word_bf_ts\n");
             exit(1);
         }
+        if (DEBUG > 0) fprintf(stderr, "Reading connect file\n");
         fid = fopen(connect_file, "r");
         if (fid == NULL) {fprintf(stderr, "Unable to open connect file %s.\n",connect_file); return 1;}
         int j = 0;
@@ -751,25 +805,28 @@ int main(int argc, char **argv) {
             exit(1);
         }
 
+        if (DEBUG > 0) fprintf(stderr, "Reading base forms file\n");
         base_forms_size = 0;
         fid = fopen(base_forms_file, "r");
         if (fid == NULL) {fprintf(stderr, "Unable to open base forms file %s.\n",base_forms_file); return 1;}
         while ((i = getc(fid)) != EOF) if (i == '\n') base_forms_size++; // Count number of entries in base forms file
         fclose(fid);
 
+        if (DEBUG > 0) fprintf(stderr, "base_forms_size = %lld\nReading tagsets file\n", base_forms_size);
         tagsets_size = 0;
         fid = fopen(tagsets_file, "r");
         if (fid == NULL) {fprintf(stderr, "Unable to open tagsets file %s.\n",tagsets_file); return 1;}
         while ((i = getc(fid)) != EOF) if (i == '\n') tagsets_size++; // Count number of entries in tagsets_file
         fclose(fid);
+        if (DEBUG > 0) fprintf(stderr, "tagsets_size = %lld\n", tagsets_size);
 
         // DO USUNIECIA, TYLKO TEST
         int ii;
         for (ii = 0; i < 20; i++)
-            printf("%d: %lld, %lld\n", i, word_bf_ts[i + 0], word_bf_ts[i + 1]);
+            printf("%d: %lld, %lld\n", i, word_bf_ts[2*i + 0], word_bf_ts[2*i + 1]);
         #endif
 
-
+        if (DEBUG > 0) fprintf(stderr, "Starting training\n");
         result = train_glove();
         free(cost);
         #if GJu

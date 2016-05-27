@@ -39,8 +39,8 @@ build/*
 ._*
 
 text8
-coocurences.bin
-coocurences.shuf.bin
+cooccurrence.bin
+cooccurrence.shuf.bin
 vocab.txt
 vectors
 
