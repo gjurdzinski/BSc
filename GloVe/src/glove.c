@@ -133,6 +133,7 @@ inline real check_nan(real update) {
     }
 }
 
+// int licznik = 0;
 /* Train the GloVe model */
 void *glove_thread(void *vid) {
     long long a, b ,l1, l2;
@@ -168,7 +169,7 @@ void *glove_thread(void *vid) {
         /* Get location of words in W & gradsq */
         l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
         l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
-        if (DEBUG > 0) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
+        if (DEBUG > 1) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
 
         /* Calculate cost, save diff for gradients */
         // cost function (from paper):
@@ -181,7 +182,7 @@ void *glove_thread(void *vid) {
 
         // Check for NaN and inf() in the diffs.
         if (isnan(diff) || isnan(fdiff) || isinf(diff) || isinf(fdiff)) {
-            fprintf(stderr,"Caught NaN in diff for kdiff for thread. Skipping update");
+            fprintf(stderr,"Caught NaN in diff for kdiff for thread. Skipping update\n");
             continue;
         }
 
@@ -194,12 +195,13 @@ void *glove_thread(void *vid) {
         real W_updates2_sum = 0;
 
         #if GJu
-        bf1 =  word_bf_ts[2 * (cr.word1 - 1LL) + 0]                    * (vector_size + 1);
-        ts1 =  word_bf_ts[2 * (cr.word1 - 1LL) + 1]                    * (vector_size + 1);
-        bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size) * (vector_size + 1);
-        ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size) * (vector_size + 1);
+        // -1 is because entries in word_bf_ts start with 1
+        bf1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 0] - 1LL)                   * (vector_size + 1);
+        ts1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 1] - 1LL)                   * (vector_size + 1);
+        bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1);
+        ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1);
 
-        if (DEBUG > 0) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
+        if (DEBUG > 1) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
 
         diff2 = 0;
         for (b = 0; b < vector_size; b++) diff2 += (W_bf[b + bf1] + W_ts[b + ts1]) * (W_bf[b + bf2] + W_ts[b + ts2]);
@@ -208,13 +210,24 @@ void *glove_thread(void *vid) {
         fdiff2 = (cr.val > x_max) ? diff2 : pow(cr.val / x_max, alpha) * diff2; // multiply weighting function (f) with diff
 
         if (isnan(diff2) || isnan(fdiff2) || isinf(diff2) || isinf(fdiff2)) {
-            fprintf(stderr,"Caught NaN in diff2 for kdiff2 for thread. Skipping update");
+            fprintf(stderr,"Caught NaN in diff2 for kdiff2 for thread. Skipping update\n");
             continue;
         }
 
         // diff is just (<fomula from paper that should be squared>),
         // without ^2, that's why we have fdiff * diff
         // (I don't exactly know what 0.5 is for)
+        // if (0.5 * fdiff2 * diff2 > 300) {
+        //     fprintf(stderr, " cost[id] raised by %lf (0.5 * %lf * %lf)\n", 0.5 * fdiff * diff, fdiff, diff);
+        //     fprintf(stderr, "cost2[id] raised by %lf (0.5 * %lf * %lf)\n", 0.5 * fdiff2 * diff2, fdiff2, diff2);
+        //     for (b = 0; b < vector_size && licznik <= 4*vector_size; b++) {
+        //         // diff2 += (W_bf[b + bf1] + W_ts[b + ts1]) * (W_bf[b + bf2] + W_ts[b + ts2]);
+        //         fprintf(stderr, "\tW_bf[b + bf1] = %lf, W_ts[b + ts1] = %lf\n\tW_bf[b + bf2] = %lf, W_ts[b + ts2] = %lf\n", W_bf[b + bf1], W_ts[b + ts1], W_bf[b + bf2], W_ts[b + ts2]);
+        //         licznik++;
+        //     }
+        //     if (licznik >= vector_size)
+        //         exit(1);
+        // }
         cost2[id] += 0.5 * fdiff2 * diff2;
 
         fdiff2 *= eta;
@@ -238,15 +251,15 @@ void *glove_thread(void *vid) {
             gradsq[b + l2] += temp2 * temp2;
 
             #if GJu
-            temp_bf1 = fdiff * (W_bf[bf2] + W_ts[ts2]);
-            temp_ts1 = fdiff * (W_bf[bf2] + W_ts[ts2]);
-            temp_bf2 = fdiff * (W_bf[bf1] + W_ts[ts1]);
-            temp_ts2 = fdiff * (W_bf[bf1] + W_ts[ts1]);
+            temp_bf1 = fdiff2 * (W_bf[bf2] + W_ts[ts2]);
+            temp_ts1 = fdiff2 * (W_bf[bf2] + W_ts[ts2]);
+            temp_bf2 = fdiff2 * (W_bf[bf1] + W_ts[ts1]);
+            temp_ts2 = fdiff2 * (W_bf[bf1] + W_ts[ts1]);
 
-            W_bf_updates1[b] = temp_bf1 / sqrt(gradsq[b + bf1]);
-            W_ts_updates1[b] = temp_ts1 / sqrt(gradsq[b + ts1]);
-            W_bf_updates2[b] = temp_bf2 / sqrt(gradsq[b + bf2]);
-            W_ts_updates2[b] = temp_ts2 / sqrt(gradsq[b + ts2]);
+            W_bf_updates1[b] = temp_bf1 / sqrt(gradsq_bf[b + bf1]);
+            W_ts_updates1[b] = temp_ts1 / sqrt(gradsq_ts[b + ts1]);
+            W_bf_updates2[b] = temp_bf2 / sqrt(gradsq_bf[b + bf2]);
+            W_ts_updates2[b] = temp_ts2 / sqrt(gradsq_ts[b + ts2]);
             W_bf_updates1_sum += W_bf_updates1[b];
             W_ts_updates1_sum += W_ts_updates1[b];
             W_bf_updates2_sum += W_bf_updates2[b];
@@ -282,11 +295,11 @@ void *glove_thread(void *vid) {
             }
         }
 
-        W_bf[vector_size + bf1] -= check_nan(fdiff2 / sqrt(gradsq[vector_size + bf1]));
-        W_ts[vector_size + ts1] -= check_nan(fdiff2 / sqrt(gradsq[vector_size + ts2]));
-        W_bf[vector_size + bf2] -= check_nan(fdiff2 / sqrt(gradsq[vector_size + bf2]));
-        W_ts[vector_size + ts2] -= check_nan(fdiff2 / sqrt(gradsq[vector_size + ts2]));
-        fdiff2 *= fdiff;
+        W_bf[vector_size + bf1] -= check_nan(fdiff2 / sqrt(gradsq_bf[vector_size + bf1]));
+        W_ts[vector_size + ts1] -= check_nan(fdiff2 / sqrt(gradsq_ts[vector_size + ts2]));
+        W_bf[vector_size + bf2] -= check_nan(fdiff2 / sqrt(gradsq_bf[vector_size + bf2]));
+        W_ts[vector_size + ts2] -= check_nan(fdiff2 / sqrt(gradsq_ts[vector_size + ts2]));
+        fdiff2 *= fdiff2;
         gradsq_bf[vector_size + bf1] += fdiff2;
         gradsq_ts[vector_size + ts1] += fdiff2;
         gradsq_bf[vector_size + bf2] += fdiff2;
@@ -606,6 +619,9 @@ int train_glove() {
     int b;
     FILE *fin;
     real total_cost = 0;
+    #if GJu
+    real total_cost2 = 0;
+    #endif
 
     fprintf(stderr, "TRAINING MODEL\n");
     
@@ -623,6 +639,23 @@ int train_glove() {
     if (verbose > 0) fprintf(stderr,"vocab size: %lld\n", vocab_size);
     if (verbose > 0) fprintf(stderr,"x_max: %lf\n", x_max);
     if (verbose > 0) fprintf(stderr,"alpha: %lf\n", alpha);
+
+    if (DEBUG > 1) {
+        int ii, ii2;
+        fprintf(stderr, "base form vectors examples:\n");
+        for (ii = 0; ii < 5; ii++) {
+            for (ii2 = 0; ii2 < vector_size + 1; ii2++)
+                fprintf(stderr, "%lf ", W_bf[ii * (vector_size + 1) + ii2]);
+            fprintf(stderr, "\n");
+        }
+        fprintf(stderr, "tagset vectors examples:\n");
+        for (ii = 0; ii < 5; ii++) {
+            for (ii2 = 0; ii2 < vector_size + 1; ii2++)
+                fprintf(stderr, "%lf ", W_ts[ii * (vector_size + 1) + ii2]);
+            fprintf(stderr, "\n");
+        }
+    }
+
     pthread_t *pt = (pthread_t *)malloc(num_threads * sizeof(pthread_t));
     lines_per_thread = (long long *) malloc(num_threads * sizeof(long long));
     
@@ -639,12 +672,17 @@ int train_glove() {
         for (a = 0; a < num_threads; a++) pthread_create(&pt[a], NULL, glove_thread, (void *)&thread_ids[a]);
         for (a = 0; a < num_threads; a++) pthread_join(pt[a], NULL);
         for (a = 0; a < num_threads; a++) total_cost += cost[a];
+        #if GJu
+        total_cost2 = 0;
+        for (a = 0; a < num_threads; a++) total_cost2 += cost2[a];
+        #endif
         free(thread_ids);
 
         time(&rawtime);
         info = localtime(&rawtime);
         strftime(time_buffer,80,"%x - %I:%M.%S%p", info);
-        fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
+        // fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
+        fprintf(stderr, "%s, iter: %03d, cost: %lf, cost2: %lf\n", time_buffer,  b+1, total_cost/num_lines, total_cost2/num_lines);
 
         if (checkpoint_every > 0 && (b + 1) % checkpoint_every == 0) {
             fprintf(stderr,"    saving itermediate parameters for iter %03d...", b+1);
@@ -817,10 +855,13 @@ int main(int argc, char **argv) {
         if (DEBUG > 0) fprintf(stderr, "tagsets_size = %lld\n", tagsets_size);
 
         // DO USUNIECIA, TYLKO TEST
-        int ii;
-        fprintf(stderr, "word_bf_ts examples:\n");
-        for (ii = 0; ii < 20; ii++)
-            fprintf(stderr, "%d: %lld, %lld\n", ii, word_bf_ts[2*ii + 0], word_bf_ts[2*ii + 1]);
+        if (DEBUG > 1) {
+            int ii, ii2;
+            fprintf(stderr, "word_bf_ts examples:\n");
+            for (ii = 0; ii < 20; ii++)
+                fprintf(stderr, "%d: %lld, %lld\n", ii, word_bf_ts[2*ii + 0], word_bf_ts[2*ii + 1]);
+        }
+
         #endif
 
         if (DEBUG > 0) fprintf(stderr, "Starting training\n");

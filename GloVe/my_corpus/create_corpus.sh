@@ -8,7 +8,8 @@
 if [ "$#" -ne 3 ]; then
 	echo "Usage: ./create_corpus.sh source_file dest_file size_in_bytes"
 else
-	zcat $1 | head -c $3 > $2
-	sed -i -e 's/_/\ /g' $2
+	zcat $1 | head -c $3 > temp_create_corpus
+	tr '_' ' ' < temp_create_corpus > $2
+	rm temp_create_corpus
 fi
 
