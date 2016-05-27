@@ -65,7 +65,7 @@ char *connect_file, *base_forms_file, *tagsets_file;
 long long base_forms_size, tagsets_size;
 char *save_gradsq_bf_file, *save_gradsq_ts_file;
 long long *word_bf_ts; // 2D array, each entry consist of { base form number, tagset number }, like in connect file
-int DEBUG = 0;
+int DEBUG = 2;
 #endif
 
 
@@ -168,7 +168,7 @@ void *glove_thread(void *vid) {
         /* Get location of words in W & gradsq */
         l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
         l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
-        if (DEBUG > 1) fprintf(stderr, "On words %lld and %lld\n", l1, l2);
+        if (DEBUG > 0) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
 
         /* Calculate cost, save diff for gradients */
         // cost function (from paper):
@@ -194,10 +194,10 @@ void *glove_thread(void *vid) {
         real W_updates2_sum = 0;
 
         #if GJu
-        bf1 = word_bf_ts[2 * (cr.word1 - 1LL) + 0] * (vector_size + 1); // cr word indices start at 1, multiplied by 2 - each entry of word_bf_ts containt 2 long longs
-        ts1 = word_bf_ts[2 * (cr.word1 - 1LL) + 1] * (vector_size + 1);
-        bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
-        ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] + vocab_size) * (vector_size + 1);
+        bf1 =  word_bf_ts[2 * (cr.word1 - 1LL) + 0]                    * (vector_size + 1);
+        ts1 =  word_bf_ts[2 * (cr.word1 - 1LL) + 1]                    * (vector_size + 1);
+        bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size) * (vector_size + 1);
+        ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size) * (vector_size + 1);
 
         if (DEBUG > 0) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
 
@@ -684,8 +684,10 @@ int main(int argc, char **argv) {
     int result = 0;
 
     #if GJu
+    if (DEBUG > 0) fprintf(stderr, "Startint main program\n");
     base_forms_file     = malloc(sizeof(char) * MAX_STRING_LENGTH);
     tagsets_file        = malloc(sizeof(char) * MAX_STRING_LENGTH);
+    connect_file        = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_W_bf_file      = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_W_ts_file      = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_gradsq_bf_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
@@ -734,6 +736,7 @@ int main(int argc, char **argv) {
         printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -base-forms-file base_forms.txt -tagsets-file tagsets.txt -connect-file connect.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
         result = 0;
     } else {
+        if (DEBUG > 0) fprintf(stderr, "Processing program arguments\n");
         if ((i = find_arg((char *)"-verbose", argc, argv)) > 0) verbose = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-vector-size", argc, argv)) > 0) vector_size = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-iter", argc, argv)) > 0) num_iter = atoi(argv[i + 1]);
@@ -769,6 +772,7 @@ int main(int argc, char **argv) {
         else strcpy(tagsets_file, (char *)"tagsets.txt");
         if ((i = find_arg((char *)"-debug", argc, argv)) > 0) DEBUG = atoi(argv[i + 1]);
         #endif
+        if (DEBUG > 0) fprintf(stderr, "Arguments checked\nReading vocab file\n");
         
         vocab_size = 0;
         fid = fopen(vocab_file, "r");
@@ -787,23 +791,15 @@ int main(int argc, char **argv) {
         if (DEBUG > 0) fprintf(stderr, "Reading connect file\n");
         fid = fopen(connect_file, "r");
         if (fid == NULL) {fprintf(stderr, "Unable to open connect file %s.\n",connect_file); return 1;}
-        int j = 0;
-        while ((i = getc(fid)) != EOF) {
-            if (i == '\n') {
-                connect_size++; j = 0;
-                if (connect_size < vocab_size) {
-                    word_bf_ts[connect_size + 0] = 0;
-                    word_bf_ts[connect_size + 1] = 0;
-                }
+
+        for (i = 0; i < vocab_size; i++) {
+            if (fscanf(fid,"%lld %lld", &word_bf_ts[2 * i], &word_bf_ts[2 * i  + 1])  < 2) { // nie udalo sie :(
+                fprintf(stderr, "Connect file has different number of lines than vocab file\n");
+                exit(1);
             }
-            if (i ==  ' ') { j++; continue; }
-            word_bf_ts[connect_size + j] = word_bf_ts[connect_size + j] * 10 + (i - '0');
         }
         fclose(fid);
-        if (connect_size != vocab_size) {
-            fprintf(stderr, "Connect file has different number of lines that vocab file.\n");
-            exit(1);
-        }
+        
 
         if (DEBUG > 0) fprintf(stderr, "Reading base forms file\n");
         base_forms_size = 0;
@@ -822,8 +818,9 @@ int main(int argc, char **argv) {
 
         // DO USUNIECIA, TYLKO TEST
         int ii;
-        for (ii = 0; i < 20; i++)
-            printf("%d: %lld, %lld\n", i, word_bf_ts[2*i + 0], word_bf_ts[2*i + 1]);
+        fprintf(stderr, "word_bf_ts examples:\n");
+        for (ii = 0; ii < 20; ii++)
+            fprintf(stderr, "%d: %lld, %lld\n", ii, word_bf_ts[2*ii + 0], word_bf_ts[2*ii + 1]);
         #endif
 
         if (DEBUG > 0) fprintf(stderr, "Starting training\n");
