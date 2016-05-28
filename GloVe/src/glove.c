@@ -65,8 +65,8 @@ char *connect_file, *base_forms_file, *tagsets_file;
 long long base_forms_size, tagsets_size;
 char *save_gradsq_bf_file, *save_gradsq_ts_file;
 long long *word_bf_ts; // 2D array, each entry consist of { base form number, tagset number }, like in connect file
-int DEBUG = 2;
 #endif
+int DEBUG = 0;
 
 
 /* Efficient string comparison */
@@ -326,7 +326,7 @@ int save_params(int nb_iter) {
      *   nb_iter > 0 => checkpointing the intermediate parameters, so nb_iter is in the filename of output file.
      *   else        => saving the final paramters, so nb_iter is ignored.
      */
-
+	fprintf(stderr, "saving params\n");
     long long a, b;
     char format[20];
     char output_file[MAX_STRING_LENGTH], output_file_gsq[MAX_STRING_LENGTH];
@@ -377,10 +377,10 @@ int save_params(int nb_iter) {
         fout_ts = fopen(output_file_ts,"wb");
         if (fout_bf == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_bf_file); return 1;}
         if (fout_ts == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_ts_file); return 1;}
-        for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) {
+        for (a = 0; a < 2 * (long long)base_forms_size * (vector_size + 1); a++)
             fwrite(&W_bf[a], sizeof(real), 1,fout_bf);
+        for (a = 0; a < 2 * (long long)tagsets_size * (vector_size + 1); a++)
             fwrite(&W_ts[a], sizeof(real), 1,fout_ts);
-        }
         fclose(fout_bf);
         fclose(fout_ts);
         if (save_gradsq > 0) {
@@ -397,10 +397,10 @@ int save_params(int nb_iter) {
             fgs_ts = fopen(output_file_gsq_ts,"wb");
             if (fgs_bf == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_bf_file); return 1;}
             if (fgs_ts == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_ts_file); return 1;}
-            for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) {
+            for (a = 0; a < 2 * (long long)base_forms_size * (vector_size + 1); a++)
                 fwrite(&gradsq_bf[a], sizeof(real), 1,fgs_bf);
+            for (a = 0; a < 2 * (long long)tagsets_size * (vector_size + 1); a++)
                 fwrite(&gradsq_ts[a], sizeof(real), 1,fgs_ts);
-            }
             fclose(fgs_bf);
             fclose(fgs_ts);
         }
@@ -609,6 +609,7 @@ int save_params(int nb_iter) {
         fclose(fout2);
         #endif
     }
+	fprintf(stderr, "saving params ended\n");
     return 0;
 }
 
@@ -640,6 +641,7 @@ int train_glove() {
     if (verbose > 0) fprintf(stderr,"x_max: %lf\n", x_max);
     if (verbose > 0) fprintf(stderr,"alpha: %lf\n", alpha);
 
+	#if GJu
     if (DEBUG > 1) {
         int ii, ii2;
         fprintf(stderr, "base form vectors examples:\n");
@@ -655,6 +657,7 @@ int train_glove() {
             fprintf(stderr, "\n");
         }
     }
+	#endif
 
     pthread_t *pt = (pthread_t *)malloc(num_threads * sizeof(pthread_t));
     lines_per_thread = (long long *) malloc(num_threads * sizeof(long long));
@@ -682,7 +685,11 @@ int train_glove() {
         info = localtime(&rawtime);
         strftime(time_buffer,80,"%x - %I:%M.%S%p", info);
         // fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
+		#if GJu
         fprintf(stderr, "%s, iter: %03d, cost: %lf, cost2: %lf\n", time_buffer,  b+1, total_cost/num_lines, total_cost2/num_lines);
+		#else
+		fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
+		#endif
 
         if (checkpoint_every > 0 && (b + 1) % checkpoint_every == 0) {
             fprintf(stderr,"    saving itermediate parameters for iter %03d...", b+1);
@@ -771,7 +778,7 @@ int main(int argc, char **argv) {
         printf("\t\tCheckpoint a  model every <int> iterations; default 0 (off)\n");
         printf("\nExample usage:\n");
         //printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
-        printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -base-forms-file base_forms.txt -tagsets-file tagsets.txt -connect-file connect.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
+        printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -base-forms-file base_forms.txt -tagsets-file tagsets.txt -connect-file connect.txt -save-file vectors -save-bf-file vectors_bf -save-ts-file vectors_ts -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
         result = 0;
     } else {
         if (DEBUG > 0) fprintf(stderr, "Processing program arguments\n");
@@ -809,6 +816,10 @@ int main(int argc, char **argv) {
         if ((i = find_arg((char *)"-tagsets-file", argc, argv)) > 0) strcpy(tagsets_file, argv[i + 1]);
         else strcpy(tagsets_file, (char *)"tagsets.txt");
         if ((i = find_arg((char *)"-debug", argc, argv)) > 0) DEBUG = atoi(argv[i + 1]);
+		if ((i = find_arg((char *)"-save-bf-file", argc, argv)) > 0) strcpy(save_W_bf_file, argv[i + 1]);
+        else strcpy(save_W_bf_file, (char *)"vectors_bf");
+ 		if ((i = find_arg((char *)"-save-ts-file", argc, argv)) > 0) strcpy(save_W_ts_file, argv[i + 1]);
+        else strcpy(save_W_ts_file, (char *)"vectors_ts");
         #endif
         if (DEBUG > 0) fprintf(stderr, "Arguments checked\nReading vocab file\n");
         
