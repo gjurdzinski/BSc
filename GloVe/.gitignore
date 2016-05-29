@@ -38,7 +38,8 @@ build/*
 # OS X stuff
 ._*
 
-vectors
+vector*.bin
+vector*.txt
 cooccurrence.bin
 cooccurrence.shuf.bin
 text8
