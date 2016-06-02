@@ -44,4 +44,6 @@ cooccurrence.bin
 cooccurrence.shuf.bin
 text8
 vocab.txt
+vocab2.txt
 overflow*
+foo*.txt
