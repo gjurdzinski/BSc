@@ -170,7 +170,7 @@ void *glove_thread(void *vid) {
         /* Get location of words in W & gradsq */
         l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
         l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
-        if (DEBUG > 1) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
+        if (DEBUG > 3) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
 
         /* Calculate cost, save diff for gradients */
         // cost function (from paper):
@@ -202,7 +202,7 @@ void *glove_thread(void *vid) {
         bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1);
         ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1);
 
-        if (DEBUG > 1) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
+        if (DEBUG > 3) fprintf(stderr, "bf1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n", bf1, ts1, bf2, ts2);
 
         diff2 = 0;
         for (b = 0; b < vector_size; b++) diff2 += (W_bf[b + bf1] + W_ts[b + ts1]) * (W_bf[b + bf2] + W_ts[b + ts2]);

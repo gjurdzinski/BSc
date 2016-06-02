@@ -1,5 +1,3 @@
-#!/home/grzegorz/ProgramFiles/anaconda2/bin/python
-
 # arguments: polimorf vocab base_forms tagsets connect [verbose]
 # polimorf		--  file with polimorf dictionary
 # vocab			--  file with vocabulary from corpus (as one created by
@@ -18,7 +16,7 @@ import sys
 import codecs
 
 if len(sys.argv) < 6:
-	sys.exit("Usage: " + sys.argv[0] + " polimorf vocab_filie base_forms tagsets connect [verbose]\n")
+	sys.exit("Usage: " + sys.argv[0] + " polimorf vocab_file base_forms tagsets connect [verbose]\n")
 
 polimorf = sys.argv[1]
 vocab = sys.argv[2]
