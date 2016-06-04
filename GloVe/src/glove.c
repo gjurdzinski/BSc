@@ -183,7 +183,20 @@ void *glove_thread(void *vid) {
 
         // Check for NaN and inf() in the diffs.
         if (isnan(diff) || isnan(fdiff) || isinf(diff) || isinf(fdiff)) {
-            fprintf(stderr,"Caught NaN in diff for kdiff for thread. Skipping update\n");
+            fprintf(stderr,"\n\nCaught NaN in diff for kdiff for thread. Skipping update\n");
+			fprintf(stderr,"NaN on words %d and %d, l1 = %lld, l2 = %lld, b1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n",
+				cr.word1, cr.word2, l1, l2,
+				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
+		        (word_bf_ts[2 * (cr.word1 - 1LL) + 1] 					- 1LL) * (vector_size + 1),
+        		(word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1),
+        		(word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1));
+			fprintf(stderr,"W size is %lld, W_bf size if %lld, W_ts size is %lld\n",
+				2 * vocab_size		* (vector_size + 2),
+				2 * base_forms_size * (vector_size + 2),
+				2 * tagsets_size	* (vector_size + 2));
+			for (b = 0; b < vector_size; b++)
+				fprintf(stderr, "W[%lld + %lld] = %lf, W[%lld + %lld] = %lf\n", b, l1, W[b + l1], b, l2, W[b + l2]);
+			fprintf(stderr, "W[vector_size + l1] = %lf, W[vector_size + l2] = %lf, log(%lf) = %lf", W[vector_size + l1], W[vector_size + l2], cr.val, log(cr.val));
             continue;
         }
 
@@ -197,8 +210,8 @@ void *glove_thread(void *vid) {
 
         #if GJu
         // -1 is because entries in word_bf_ts start with 1
-        bf1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 0] - 1LL)                   * (vector_size + 1);
-        ts1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 1] - 1LL)                   * (vector_size + 1);
+        bf1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 0]					  - 1LL) * (vector_size + 1);
+        ts1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 1]                   - 1LL) * (vector_size + 1);
         bf2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1);
         ts2 = (word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1);
 
@@ -211,7 +224,21 @@ void *glove_thread(void *vid) {
         fdiff2 = (cr.val > x_max) ? diff2 : pow(cr.val / x_max, alpha) * diff2; // multiply weighting function (f) with diff
 
         if (isnan(diff2) || isnan(fdiff2) || isinf(diff2) || isinf(fdiff2)) {
-            fprintf(stderr,"Caught NaN in diff2 for kdiff2 for thread. Skipping update\n");
+            fprintf(stderr,"\n\nCaught NaN in diff2 for kdiff2 for thread. Skipping update\n");
+			fprintf(stderr,"NaN on words %d and %d, l1 = %lld, l2 = %lld, b1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n",
+				cr.word1, cr.word2, l1, l2,
+				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
+		        (word_bf_ts[2 * (cr.word1 - 1LL) + 1] 					- 1LL) * (vector_size + 1),
+        		(word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1),
+        		(word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1));
+			fprintf(stderr,"W size is %lld, W_bf size if %lld, W_ts size is %lld\n",
+				2 * vocab_size		* (vector_size + 2),
+				2 * base_forms_size * (vector_size + 2),
+				2 * tagsets_size	* (vector_size + 2));
+			for (b = 0; b < vector_size; b++) {
+				fprintf(stderr, "W_bf[%lld + %lld] = %lf, W_ts[%lld + %lld] = %lf\n", b, bf1, W_bf[b + bf1], b, ts1, W_ts[b + ts1]);
+				fprintf(stderr, "W_bf[%lld + %lld] = %lf, W_ts[%lld + %lld] = %lf\n", b, bf2, W_bf[b + bf2], b, ts2, W_ts[b + ts2]);
+			}
             continue;
         }
 
