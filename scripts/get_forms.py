@@ -101,7 +101,7 @@ def find_forms():
 	sys.stdout.write("\r" + " " * 20)
 	sys.stdout.write("\rProgress: 100%")
 	sys.stdout.flush()
-	print "\n"
+	print ""
 
 
 def write_files():
@@ -115,7 +115,6 @@ def write_files():
 		for el in sorted(tagsets, key=tagsets.__getitem__):
 			t.write(el + "\n")
 	with codecs.open(connect_file, 'w', encoding='utf-8') as c:
-		print "\t\t\t", len(connect)
 		for el in sorted(connect):
 			c.write(str(el[1]) + " " + str(el[2]) + "\n")
 
@@ -128,7 +127,7 @@ create_list()
 if verbose > 1:
 	print "List of words created, looking for forms"
 if verbose > 2:
-	print "\nFirst 20 elements of words list:", words[:20]
+	print "First 20 elements of words list:", words[:20]
 
 find_forms()
 

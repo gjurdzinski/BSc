@@ -47,3 +47,7 @@ vocab.txt
 vocab2.txt
 overflow*
 foo*.txt
+
+corpus_and_stuff/*
+vectors/*
+

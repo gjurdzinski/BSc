@@ -1,5 +1,3 @@
-#!/home/grzegorz/ProgramFiles/anaconda2/bin/python
-
 import codecs
 import sys
 
