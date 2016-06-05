@@ -52,8 +52,8 @@ int save_gradsq = 0; // By default don't save squared gradient values
 int use_binary = 0; // 0: save as text files; 1: save as binary; 2: both. For binary, save both word and context word vectors.
 int model = 2; // For text file output only. 0: concatenate word and context vectors (and biases) i.e. save everything; 1: Just save word vectors (no bias); 2: Save (word + context word) vectors (no biases)
 int checkpoint_every = 0; // checkpoint the model for every checkpoint_every iterations. Do nothing if checkpoint_every <= 0
-//real eta = 0.05; // Initial learning rate
-real eta = 0.2;
+real eta = 0.05; // Initial learning rate
+//real eta = 0.2;
 real alpha = 0.75, x_max = 100.0; // Weighting function parameters, not extremely sensitive to corpus, though may need adjustment for very small or very large corpora
 real *W, *gradsq, *cost;
 long long num_lines, *lines_per_thread, vocab_size;
@@ -184,6 +184,7 @@ void *glove_thread(void *vid) {
         // Check for NaN and inf() in the diffs.
         if (isnan(diff) || isnan(fdiff) || isinf(diff) || isinf(fdiff)) {
             fprintf(stderr,"\n\nCaught NaN in diff for kdiff for thread. Skipping update\n");
+			#if GJu
 			fprintf(stderr,"NaN on words %d and %d, l1 = %lld, l2 = %lld, b1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n",
 				cr.word1, cr.word2, l1, l2,
 				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
@@ -197,6 +198,7 @@ void *glove_thread(void *vid) {
 			for (b = 0; b < vector_size; b++)
 				fprintf(stderr, "W[%lld + %lld] = %lf, W[%lld + %lld] = %lf\n", b, l1, W[b + l1], b, l2, W[b + l2]);
 			fprintf(stderr, "W[vector_size + l1] = %lf, W[vector_size + l2] = %lf, log(%lf) = %lf", W[vector_size + l1], W[vector_size + l2], cr.val, log(cr.val));
+			#endif
             continue;
         }
 
@@ -225,13 +227,13 @@ void *glove_thread(void *vid) {
 
         if (isnan(diff2) || isnan(fdiff2) || isinf(diff2) || isinf(fdiff2)) {
             fprintf(stderr,"\n\nCaught NaN in diff2 for kdiff2 for thread. Skipping update\n");
-			fprintf(stderr,"NaN on words %d and %d, l1 = %lld, l2 = %lld, b1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n",
+			fprintf(stderr,"NaN on words %8d and %8d, l1 = %8lld, l2 = %8lld, b1 = %8lld, ts1 = %8lld, bf2 = %8lld, ts2 = %8lld\n",
 				cr.word1, cr.word2, l1, l2,
 				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
 		        (word_bf_ts[2 * (cr.word1 - 1LL) + 1] 					- 1LL) * (vector_size + 1),
         		(word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1),
         		(word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1));
-			fprintf(stderr,"W size is %lld, W_bf size if %lld, W_ts size is %lld\n",
+			fprintf(stderr,"W size is %9lld, W_bf size if %9lld, W_ts size is %9lld\n",
 				2 * vocab_size		* (vector_size + 2),
 				2 * base_forms_size * (vector_size + 2),
 				2 * tagsets_size	* (vector_size + 2));
@@ -279,10 +281,11 @@ void *glove_thread(void *vid) {
             gradsq[b + l2] += temp2 * temp2;
 
             #if GJu
-            temp_bf1 = fdiff2 * (W_bf[bf2] + W_ts[ts2]);
-            temp_ts1 = fdiff2 * (W_bf[bf2] + W_ts[ts2]);
-            temp_bf2 = fdiff2 * (W_bf[bf1] + W_ts[ts1]);
-            temp_ts2 = fdiff2 * (W_bf[bf1] + W_ts[ts1]);
+			// CZY JA TU ZLE GRADIENT LICZE?!
+            temp_bf1 = fdiff2 * (W_bf[b + bf2] + W_ts[b + ts2]);
+            temp_ts1 = fdiff2 * (W_bf[b + bf2] + W_ts[b + ts2]);
+            temp_bf2 = fdiff2 * (W_bf[b + bf1] + W_ts[b + ts1]);
+            temp_ts2 = fdiff2 * (W_bf[b + bf1] + W_ts[b + ts1]);
 
             W_bf_updates1[b] = temp_bf1 / sqrt(gradsq_bf[b + bf1]);
             W_ts_updates1[b] = temp_ts1 / sqrt(gradsq_ts[b + ts1]);
@@ -886,11 +889,14 @@ int main(int argc, char **argv) {
         fclose(fid);
 
         if (DEBUG > 0) fprintf(stderr, "base_forms_size = %lld\nReading tagsets file\n", base_forms_size);
-        tagsets_size = 0;
+
+		tagsets_size = 0;
         fid = fopen(tagsets_file, "r");
         if (fid == NULL) {fprintf(stderr, "Unable to open tagsets file %s.\n",tagsets_file); return 1;}
         while ((i = getc(fid)) != EOF) if (i == '\n') tagsets_size++; // Count number of entries in tagsets_file
         fclose(fid);
+		// tasets file might consist only of empty tagset, then tagsets_size will be 0
+		tagsets_size += (tagsets_size == 0);
         if (DEBUG > 0) fprintf(stderr, "tagsets_size = %lld\n", tagsets_size);
 
         // DO USUNIECIA, TYLKO TEST
