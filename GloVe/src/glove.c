@@ -53,7 +53,6 @@ int use_binary = 0; // 0: save as text files; 1: save as binary; 2: both. For bi
 int model = 2; // For text file output only. 0: concatenate word and context vectors (and biases) i.e. save everything; 1: Just save word vectors (no bias); 2: Save (word + context word) vectors (no biases)
 int checkpoint_every = 0; // checkpoint the model for every checkpoint_every iterations. Do nothing if checkpoint_every <= 0
 real eta = 0.05; // Initial learning rate
-//real eta = 0.2;
 real alpha = 0.75, x_max = 100.0; // Weighting function parameters, not extremely sensitive to corpus, though may need adjustment for very small or very large corpora
 real *W, *gradsq, *cost;
 long long num_lines, *lines_per_thread, vocab_size;
@@ -562,7 +561,7 @@ int save_params(int nb_iter) {
                 for (b = 0; b < (vector_size + 1); b++) fprintf(fgs_bf," %lf", gradsq_bf[(base_forms_size + a) * (vector_size + 1) + b]);
                 fprintf(fgs_bf,"\n");
             }
-            if (fscanf(fid_bf,format,word) == 0) return 1; // Eat irrelevant frequency entry
+            //if (fscanf(fid_bf,format,word) == 0) return 1; // Eat irrelevant frequency entry
         }
         
         // we don't use <unk> so I didn't implement it
@@ -596,7 +595,7 @@ int save_params(int nb_iter) {
                 for (b = 0; b < (vector_size + 1); b++) fprintf(fgs_ts," %lf", gradsq_ts[(tagsets_size + a) * (vector_size + 1) + b]);
                 fprintf(fgs_ts,"\n");
             }
-            if (fscanf(fid_ts,format,word) == 0) return 1; // Eat irrelevant frequency entry
+            //if (fscanf(fid_ts,format,word) == 0) return 1; // Eat irrelevant frequency entry
         }
         
         // we don't use <unk> so I didn't implement it
@@ -848,9 +847,11 @@ int main(int argc, char **argv) {
         else strcpy(tagsets_file, (char *)"tagsets.txt");
         if ((i = find_arg((char *)"-debug", argc, argv)) > 0) DEBUG = atoi(argv[i + 1]);
 		if ((i = find_arg((char *)"-save-bf-file", argc, argv)) > 0) strcpy(save_W_bf_file, argv[i + 1]);
-        else strcpy(save_W_bf_file, (char *)"vectors_bf");
+        //else strcpy(save_W_bf_file, (char *)"vectors_bf");
+		else sprintf(save_W_bf_file,"%s_bf",save_W_file);
  		if ((i = find_arg((char *)"-save-ts-file", argc, argv)) > 0) strcpy(save_W_ts_file, argv[i + 1]);
-        else strcpy(save_W_ts_file, (char *)"vectors_ts");
+        //else strcpy(save_W_ts_file, (char *)"vectors_ts");
+		else sprintf(save_W_ts_file,"%s_ts",save_W_file);
         #endif
         if (DEBUG > 0) fprintf(stderr, "Arguments checked\nReading vocab file\n");
         
