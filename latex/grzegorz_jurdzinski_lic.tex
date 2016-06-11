@@ -1,7 +1,7 @@
 % Opcje klasy 'iithesis' opisane sa w komentarzach w pliku klasy. Za ich pomoca
 % ustawia sie przede wszystkim jezyk i rodzaj (lic/inz/mgr) pracy, oraz czy na
 % drugiej stronie pracy ma byc skladany wzor oswiadczenia o autorskim wykonaniu.
-\documentclass[declaration,shortabstract]{iithesis}
+\documentclass[declaration,shortabstract,english]{iithesis}
 
 \usepackage[utf8]{inputenc}
 
@@ -11,20 +11,19 @@
 % Pamietaj o madrym (zgodnym z logicznym rozbiorem zdania oraz estetyka) recznym
 % zlamaniu wierszy w temacie pracy, zwlaszcza tego w jezyku pracy. Uzyj do tego
 % polecenia \fmlinebreak.
-%\polishtitle    {Wymagający złamania wierszy\fmlinebreak tytuł pracy w~języku polskim}
-\polishtitle    {Zanurzenia słów dla języków\fmlinebreak o bogatej morfologii}
-\englishtitle   {Word embeddings for morphologically complex languages}
-\polishabstract {\ldots}
-\englishabstract{\ldots}
+\englishtitle   {Word embeddings\fmlinebreak for morphologically complex languages}
+\polishtitle    {Zanurzenia słów dla języków o~bogatej morfologii}
+\englishabstract{Recent methods for learning word embeddings, like GloVe or word2vec, succeeded in spatial representation of semantic and syntactic relations. In my work I extend GloVe by introducing separate vectors for base form and grammatical form of a word, using morphosyntactic dictionary for this. This allows vectors to capture properties of words better. \textbf{TODO: coś jeszcze napisać}}
+\polishabstract {Opracowane w~ostatnich latach metody uczenia zanurzeń słów, takie~jak GloVe czy word2vec, odniosły sukces w przestrzennym odwzorowaniu zależności semantycznych i syntaktycznych. W swojej pracy rozszerzam projekt GloVe o uczenie osobno wektorów dla części odpowiadającej formie bazowowej słowa i jego formie gramatycznej, wykorzystując w tym celu słownik morfosyntaktyczny. Pozwala to na lepsze odwzorowanie właściwości słów przez wektory. \textbf{TODO: coś jeszcze napisać}}
 % w pracach wielu autorow nazwiska mozna oddzielic poleceniem \and
 \author         {Grzegorz Jurdziński}
 % w przypadku kilku promotorow, lub koniecznosci podania ich afiliacji, linie
 % w ponizszym poleceniu mozna zlamac poleceniem \fmlinebreak
 \advisor        {dr Jan Chorowski}
-%\date          {}                     % Data zlozenia pracy
+%\date          {}								% Data zlozenia pracy
 % Dane do oswiadczenia o autorskim wykonaniu
-%\transcriptnum {}                     % Numer indeksu
-%\advisorgen    {dr. Jana Kowalskiego} % Nazwisko promotora w dopelniaczu
+\transcriptnum {265983}							% Numer indeksu
+\advisorgen    {dr. Jana Chorowskiego}			% Nazwisko promotora w dopelniaczu
 %%%%%
 
 %%%%% WLASNE DODATKOWE PAKIETY
@@ -45,14 +44,53 @@
 
 %%%%% POCZĄTEK ZASADNICZEGO TEKSTU PRACY
 
-\chapter{Wprowadzenie}
+\chapter{Introduction}
 
-\ldots
+Word embedding methods assign vectors in continuous $n$-dimensional space to words from language. These can be used for various tasks, such as information retrieval (Manning et al., 2008), document classification (Sebastiani, 2002), question answering (Tellex et al., 2003), named entity recognition (Turian et al., 2010) and parsing (Socher et al., 2013). \textbf{Tak twierdzą autorzy glove'a, w swojej pracy nie podają szczegółów źródeł (nie umieszczają tego w ogóle w bibliografii), usunąć to?}
+
+Most word vector methods are supposed to cluster words that have similar meaning and their performance was evaluated basing on experiments testing distance or angle between pairs of words. In \cite{word2vec} Mikolov et al. introduced more complex evaluation scheme. It is based on word analogies that examine finer structure of word vector space on various dimensions of difference. For example, the analogy \textit{"king is to queen as man is to woman"} should be encoded in vectors by equation \texttt{vec("king") - vec("queen") = vec("man") - vec("woman")}. Indeed many of mentioned word embedding methods produce representations encoding such relations well.
+
+Models like word2vec and GloVe receive worse scores on syntactic part of this test. The idea of my solution is to produce separate vectors for base form of a word and set of tags describing it's grammatical form (called tagset in further part of this work). For example for polish word \textit{"jabłek"} it's base form is \textit{"jabłko"} and it's tagset is \textit{"subst:pl:gen:n2"}. Such decomposition of a word can be obtained using morphosyntactic dictionaries (e.g. polimorfologik for polish). Than, during learning, vector for each word is represented as sum of vectors of it's base form and tagset.
+
+\section{Related work}
+
+Word embedding was analyzed and implemented in various works. Below I shortly describe some important examples.
+\begin{itemize}
+	\item \textbf{Feedforward Neural Net Language Model (NNLM)} has been introduced in \cite{nnlm} by Bengio et al. As a language model it is supposed to predict next word when fed fixed number of context words. Nevertheless it assigns vector to each word as it's parameters and learns it during backpropagation. It consist of input, projection, hidden and output layers. In input layer $N$ previous words are encoded using 1-of-$V$ coding (where $V$ is size of the vocabulary), than it is projected to a projection layer $P$ that has dimensionality $N \cdot D$ (where $D$ is dimensionality of word vectors), using shared projection matrix. Between projection and hidden layer there is a dense connection and results of hidden layer are used by output layer to compute probability distribution over all words in the vocabulary using softmax function. Due to it's complexity, NNLM is not efficient enough for practical use.
+	\item \textbf{word2vec} consists of two models -- Continuous Bag-of-Words Model (CBOW) and Continuous Skip-gram Model (Skip-gram). It was introduced in \cite{word2vec} by Mikolov et al. Both models were based on NNLM. They consist of input, projection and output layer. CBOW, after projecting words to their vectors, averages them to one vector and uses output layer to predict word. Also, instead of predicting next word, after given $N$ words, it predicts middle word given words within certain range. Skip-gram model, instead of predicting word based on context, predicts context. Authors of word2vec made many improvements considering complexity of the model. They have replaced softmax with it's efficient approximations -- they have tested Hierarchical Softmax and Negative Sampling. This changes made models efficient enough for practical use.
+	\item \textbf{GloVe} is a model introduced in \cite{glove} by Pennington et al. Since my work is based on it, it is described precisely in next chapter.
+\end{itemize}
+
+\chapter{Extended GloVe model}
+
+\section{GloVe model}
+
+
+\section{My extention}
+
+
+\chapter{Experiments}
+
+\section{Corpora and training details}
+
+
+\section{Tests}
+
+
+
+\chapter{Conclusion}
+
+\section{Follow-up work}
+
+
 
 %%%%% BIBLIOGRAFIA
 
-%\begin{thebibliography}{1}
-%\bibitem{example} \ldots
-%\end{thebibliography}
+\begin{thebibliography}{1}
+\bibitem{glove} Jeffrey Pennington, Socher Richard, Christopher D. Manning. GloVe: Global vectors for word representation. \textit{Proceedings of the Empiricial Methods in Natural Language Processing (EMNLP 2014)} 12, 2014.
+\bibitem{word2vec} Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean. Efficient Estimation of Word Representations in Vector Space. In \textit{ICLR Workshops Papers}, 2013.
+\bibitem{word2vec_2} Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg Corrado, Jeffrey Dean. Distributed Representations of Words and Phrases and their Compositionality. In \textit{Advances on Neural Information Processing Systems}, 2013.
+\bibitem{nnlm} Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin. A neural probabilistic language model. \textit{Journal of Machine Learning Research}, 3:1137-1155, 2003.
+\end{thebibliography}
 
 \end{document}
