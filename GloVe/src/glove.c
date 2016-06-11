@@ -33,7 +33,7 @@
 #define _FILE_OFFSET_BITS 64
 #define MAX_STRING_LENGTH 1000
 
-#define GJu 1
+// #define GJu 1
 
 typedef double real;
 
@@ -54,10 +54,10 @@ int model = 2; // For text file output only. 0: concatenate word and context vec
 int checkpoint_every = 0; // checkpoint the model for every checkpoint_every iterations. Do nothing if checkpoint_every <= 0
 real eta = 0.05; // Initial learning rate
 real alpha = 0.75, x_max = 100.0; // Weighting function parameters, not extremely sensitive to corpus, though may need adjustment for very small or very large corpora
-real *W, *gradsq, *cost;
+// real *W, *gradsq, *cost;
 long long num_lines, *lines_per_thread, vocab_size;
 char *vocab_file, *input_file, *save_W_file, *save_gradsq_file;
-#if GJu
+// <GJu>
 real *W_bf, *W_ts; // W_tagsets and W_base_forms
 real *gradsq_bf, *gradsq_ts, *cost2;
 char *save_W_bf_file, *save_W_ts_file;
@@ -65,7 +65,7 @@ char *connect_file, *base_forms_file, *tagsets_file;
 long long base_forms_size, tagsets_size;
 char *save_gradsq_bf_file, *save_gradsq_ts_file;
 long long *word_bf_ts; // 2D array, each entry consist of { base form number, tagset number }, like in connect file
-#endif
+// </GJu>
 int DEBUG = 0;
 
 
@@ -80,20 +80,20 @@ void initialize_parameters() {
     vector_size++; // Temporarily increment to allocate space for bias
 
     /* Allocate space for word vectors and context word vectors, and correspodning gradsq */
-    a = posix_memalign((void **)&W, 128, 2 * vocab_size * (vector_size + 1) * sizeof(real)); // Might perform better than malloc
-    if (W == NULL) {
-        fprintf(stderr, "Error allocating memory for W\n");
-        exit(1);
-    }
-    a = posix_memalign((void **)&gradsq, 128, 2 * vocab_size * (vector_size + 1) * sizeof(real)); // Might perform better than malloc
-    if (gradsq == NULL) {
-        fprintf(stderr, "Error allocating memory for gradsq\n");
-        exit(1);
-    }
-    for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * vocab_size; a++) W[a * vector_size + b] = (rand() / (real)RAND_MAX - 0.5) / vector_size;
-    for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * vocab_size; a++) gradsq[a * vector_size + b] = 1.0; // So initial value of eta is equal to initial learning rate
+    // a = posix_memalign((void **)&W, 128, 2 * vocab_size * (vector_size + 1) * sizeof(real)); // Might perform better than malloc
+    // if (W == NULL) {
+    //     fprintf(stderr, "Error allocating memory for W\n");
+    //     exit(1);
+    // }
+    // a = posix_memalign((void **)&gradsq, 128, 2 * vocab_size * (vector_size + 1) * sizeof(real)); // Might perform better than malloc
+    // if (gradsq == NULL) {
+    //     fprintf(stderr, "Error allocating memory for gradsq\n");
+    //     exit(1);
+    // }
+    // for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * vocab_size; a++) W[a * vector_size + b] = (rand() / (real)RAND_MAX - 0.5) / vector_size;
+    // for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * vocab_size; a++) gradsq[a * vector_size + b] = 1.0; // So initial value of eta is equal to initial learning rate
 
-    #if GJu
+    // <GJu>
     a = posix_memalign((void **)&W_bf, 128, 2 * base_forms_size * (vector_size + 1) * sizeof(real)); // Might perform better than malloc
     if (W_bf == NULL) {
         fprintf(stderr, "Error allocating memory for W_bf\n");
@@ -119,7 +119,7 @@ void initialize_parameters() {
     }
     for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * base_forms_size; a++) gradsq_bf[a * vector_size + b] = 1.0; // So initial value of eta is equal to initial learning rate
     for (b = 0; b < vector_size; b++) for (a = 0; a < 2 * tagsets_size;    a++) gradsq_ts[a * vector_size + b] = 1.0; // So initial value of eta is equal to initial learning rate
-    #endif
+    // </GJu>
 
     vector_size--;
 }
@@ -136,19 +136,19 @@ inline real check_nan(real update) {
 // int licznik = 0;
 /* Train the GloVe model */
 void *glove_thread(void *vid) {
-    long long a, b ,l1, l2;
+    long long a, b;// ,l1, l2;
     long long id = *(long long*)vid;
     CREC cr;
-    real diff, fdiff, temp1, temp2;
+    // real diff, fdiff, temp1, temp2;
     FILE *fin;
     fin = fopen(input_file, "rb");
     fseeko(fin, (num_lines / num_threads * id) * (sizeof(CREC)), SEEK_SET); //Threads spaced roughly equally throughout file
-    cost[id] = 0;
+    // cost[id] = 0;
 
-    real* W_updates1 = (real*)malloc(vector_size * sizeof(real));
-    real* W_updates2 = (real*)malloc(vector_size * sizeof(real));
+    // real* W_updates1 = (real*)malloc(vector_size * sizeof(real));
+    // real* W_updates2 = (real*)malloc(vector_size * sizeof(real));
 
-    #if GJu
+    // <GJu>
     if (DEBUG > 1) fprintf(stderr, "Glove thread %lld\n", id);
 
     long long bf1, bf2, ts1, ts2;
@@ -159,7 +159,7 @@ void *glove_thread(void *vid) {
          *W_ts_updates1 = (real*)malloc(vector_size * sizeof(real));
     real *W_bf_updates2 = (real*)malloc(vector_size * sizeof(real)),
          *W_ts_updates2 = (real*)malloc(vector_size * sizeof(real));
-    #endif
+    // </GJu>
 
     for (a = 0; a < lines_per_thread[id]; a++) {
         fread(&cr, sizeof(CREC), 1, fin);
@@ -167,49 +167,34 @@ void *glove_thread(void *vid) {
         if (cr.word1 < 1 || cr.word2 < 1) { continue; }
         
         /* Get location of words in W & gradsq */
-        l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
-        l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
+        // l1 = (cr.word1 - 1LL) * (vector_size + 1); // cr word indices start at 1
+        // l2 = ((cr.word2 - 1LL) + vocab_size) * (vector_size + 1); // shift by vocab_size to get separate vectors for context words
         if (DEBUG > 3) fprintf(stderr, "On words %d and %d\n", cr.word1, cr.word2);
 
         /* Calculate cost, save diff for gradients */
         // cost function (from paper):
         // J = sum_{i,j=1}^V f(X_{ij}) * (w_i^T * w'_j + b_i + b'_j - log(X_{ij}))^2
         // f(x) = x < x_max ? (x / x_max) ^ alpha : 1
-        diff = 0;
-        for (b = 0; b < vector_size; b++) diff += W[b + l1] * W[b + l2]; // dot product of word and context word vector
-        diff += W[vector_size + l1] + W[vector_size + l2] - log(cr.val); // add separate bias for each word
-        fdiff = (cr.val > x_max) ? diff : pow(cr.val / x_max, alpha) * diff; // multiply weighting function (f) with diff
+        // diff = 0;
+        // for (b = 0; b < vector_size; b++) diff += W[b + l1] * W[b + l2]; // dot product of word and context word vector
+        // diff += W[vector_size + l1] + W[vector_size + l2] - log(cr.val); // add separate bias for each word
+        // fdiff = (cr.val > x_max) ? diff : pow(cr.val / x_max, alpha) * diff; // multiply weighting function (f) with diff
 
         // Check for NaN and inf() in the diffs.
-        if (isnan(diff) || isnan(fdiff) || isinf(diff) || isinf(fdiff)) {
-            fprintf(stderr,"\n\nCaught NaN in diff for kdiff for thread. Skipping update\n");
-			#if GJu
-			fprintf(stderr,"NaN on words %d and %d, l1 = %lld, l2 = %lld, b1 = %lld, ts1 = %lld, bf2 = %lld, ts2 = %lld\n",
-				cr.word1, cr.word2, l1, l2,
-				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
-		        (word_bf_ts[2 * (cr.word1 - 1LL) + 1] 					- 1LL) * (vector_size + 1),
-        		(word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1),
-        		(word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1));
-			fprintf(stderr,"W size is %lld, W_bf size if %lld, W_ts size is %lld\n",
-				2 * vocab_size		* (vector_size + 2),
-				2 * base_forms_size * (vector_size + 2),
-				2 * tagsets_size	* (vector_size + 2));
-			for (b = 0; b < vector_size; b++)
-				fprintf(stderr, "W[%lld + %lld] = %lf, W[%lld + %lld] = %lf\n", b, l1, W[b + l1], b, l2, W[b + l2]);
-			fprintf(stderr, "W[vector_size + l1] = %lf, W[vector_size + l2] = %lf, log(%lf) = %lf", W[vector_size + l1], W[vector_size + l2], cr.val, log(cr.val));
-			#endif
-            continue;
-        }
+        // if (isnan(diff) || isnan(fdiff) || isinf(diff) || isinf(fdiff)) {
+        //     fprintf(stderr,"\n\nCaught NaN in diff for kdiff for thread. Skipping update\n");
+        //     continue;
+        // }
 
-        cost[id] += 0.5 * fdiff * diff; // weighted squared error
+        // cost[id] += 0.5 * fdiff * diff; // weighted squared error
 
         /* Adaptive gradient updates */
         // <GJ> as far as I understand eta is learning rate
-        fdiff *= eta; // for ease in calculating gradient
-        real W_updates1_sum = 0;
-        real W_updates2_sum = 0;
+        // fdiff *= eta; // for ease in calculating gradient
+        // real W_updates1_sum = 0;
+        // real W_updates2_sum = 0;
 
-        #if GJu
+        // <GJu>
         // -1 is because entries in word_bf_ts start with 1
         bf1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 0]					  - 1LL) * (vector_size + 1);
         ts1 = (word_bf_ts[2 * (cr.word1 - 1LL) + 1]                   - 1LL) * (vector_size + 1);
@@ -226,37 +211,12 @@ void *glove_thread(void *vid) {
 
         if (isnan(diff2) || isnan(fdiff2) || isinf(diff2) || isinf(fdiff2)) {
             fprintf(stderr,"\n\nCaught NaN in diff2 for kdiff2 for thread. Skipping update\n");
-			fprintf(stderr,"NaN on words %8d and %8d, l1 = %8lld, l2 = %8lld, b1 = %8lld, ts1 = %8lld, bf2 = %8lld, ts2 = %8lld\n",
-				cr.word1, cr.word2, l1, l2,
-				(word_bf_ts[2 * (cr.word1 - 1LL) + 0]					- 1LL) * (vector_size + 1),
-		        (word_bf_ts[2 * (cr.word1 - 1LL) + 1] 					- 1LL) * (vector_size + 1),
-        		(word_bf_ts[2 * (cr.word2 - 1LL) + 0] + base_forms_size - 1LL) * (vector_size + 1),
-        		(word_bf_ts[2 * (cr.word2 - 1LL) + 1] +    tagsets_size - 1LL) * (vector_size + 1));
-			fprintf(stderr,"W size is %9lld, W_bf size if %9lld, W_ts size is %9lld\n",
-				2 * vocab_size		* (vector_size + 2),
-				2 * base_forms_size * (vector_size + 2),
-				2 * tagsets_size	* (vector_size + 2));
-			for (b = 0; b < vector_size; b++) {
-				fprintf(stderr, "W_bf[%lld + %lld] = %lf, W_ts[%lld + %lld] = %lf\n", b, bf1, W_bf[b + bf1], b, ts1, W_ts[b + ts1]);
-				fprintf(stderr, "W_bf[%lld + %lld] = %lf, W_ts[%lld + %lld] = %lf\n", b, bf2, W_bf[b + bf2], b, ts2, W_ts[b + ts2]);
-			}
             continue;
         }
 
         // diff is just (<fomula from paper that should be squared>),
         // without ^2, that's why we have fdiff * diff
         // (I don't exactly know what 0.5 is for)
-        // if (0.5 * fdiff2 * diff2 > 300) {
-        //     fprintf(stderr, " cost[id] raised by %lf (0.5 * %lf * %lf)\n", 0.5 * fdiff * diff, fdiff, diff);
-        //     fprintf(stderr, "cost2[id] raised by %lf (0.5 * %lf * %lf)\n", 0.5 * fdiff2 * diff2, fdiff2, diff2);
-        //     for (b = 0; b < vector_size && licznik <= 4*vector_size; b++) {
-        //         // diff2 += (W_bf[b + bf1] + W_ts[b + ts1]) * (W_bf[b + bf2] + W_ts[b + ts2]);
-        //         fprintf(stderr, "\tW_bf[b + bf1] = %lf, W_ts[b + ts1] = %lf\n\tW_bf[b + bf2] = %lf, W_ts[b + ts2] = %lf\n", W_bf[b + bf1], W_ts[b + ts1], W_bf[b + bf2], W_ts[b + ts2]);
-        //         licznik++;
-        //     }
-        //     if (licznik >= vector_size)
-        //         exit(1);
-        // }
         cost2[id] += 0.5 * fdiff2 * diff2;
 
         fdiff2 *= eta;
@@ -264,23 +224,22 @@ void *glove_thread(void *vid) {
         real W_bf_updates2_sum = 0, W_ts_updates2_sum = 0;
 
         real temp_bf1, temp_bf2, temp_ts1, temp_ts2;
-        #endif
+        // </GJu>
 
         for (b = 0; b < vector_size; b++) {
             // learning rate times gradient for word vectors
-            temp1 = fdiff * W[b + l2];
-            temp2 = fdiff * W[b + l1];
+            // temp1 = fdiff * W[b + l2];
+            // temp2 = fdiff * W[b + l1];
 
             // adaptive updates
-            W_updates1[b] = temp1 / sqrt(gradsq[b + l1]);
-            W_updates2[b] = temp2 / sqrt(gradsq[b + l2]);
-            W_updates1_sum += W_updates1[b];
-            W_updates2_sum += W_updates2[b];
-            gradsq[b + l1] += temp1 * temp1;
-            gradsq[b + l2] += temp2 * temp2;
+            // W_updates1[b] = temp1 / sqrt(gradsq[b + l1]);
+            // W_updates2[b] = temp2 / sqrt(gradsq[b + l2]);
+            // W_updates1_sum += W_updates1[b];
+            // W_updates2_sum += W_updates2[b];
+            // gradsq[b + l1] += temp1 * temp1;
+            // gradsq[b + l2] += temp2 * temp2;
 
-            #if GJu
-			// CZY JA TU ZLE GRADIENT LICZE?!
+            // <GJu>
             temp_bf1 = fdiff2 * (W_bf[b + bf2] + W_ts[b + ts2]);
             temp_ts1 = fdiff2 * (W_bf[b + bf2] + W_ts[b + ts2]);
             temp_bf2 = fdiff2 * (W_bf[b + bf1] + W_ts[b + ts1]);
@@ -298,23 +257,23 @@ void *glove_thread(void *vid) {
             gradsq_ts[b + ts1] += temp_ts1 * temp_ts1;
             gradsq_bf[b + bf2] += temp_bf2 * temp_bf2;
             gradsq_ts[b + ts2] += temp_ts2 * temp_ts2;
-            #endif
+            // </GJu>
         }
-        if (!isnan(W_updates1_sum) && !isinf(W_updates1_sum) && !isnan(W_updates2_sum) && !isinf(W_updates2_sum)) {
-            for (b = 0; b < vector_size; b++) {
-                W[b + l1] -= W_updates1[b];
-                W[b + l2] -= W_updates2[b];
-            }
-        }
+        // if (!isnan(W_updates1_sum) && !isinf(W_updates1_sum) && !isnan(W_updates2_sum) && !isinf(W_updates2_sum)) {
+        //     for (b = 0; b < vector_size; b++) {
+        //         W[b + l1] -= W_updates1[b];
+        //         W[b + l2] -= W_updates2[b];
+        //     }
+        // }
 
         // updates for bias terms
-        W[vector_size + l1] -= check_nan(fdiff / sqrt(gradsq[vector_size + l1]));
-        W[vector_size + l2] -= check_nan(fdiff / sqrt(gradsq[vector_size + l2]));
-        fdiff *= fdiff;
-        gradsq[vector_size + l1] += fdiff;
-        gradsq[vector_size + l2] += fdiff;
+        // W[vector_size + l1] -= check_nan(fdiff / sqrt(gradsq[vector_size + l1]));
+        // W[vector_size + l2] -= check_nan(fdiff / sqrt(gradsq[vector_size + l2]));
+        // fdiff *= fdiff;
+        // gradsq[vector_size + l1] += fdiff;
+        // gradsq[vector_size + l2] += fdiff;
         
-        #if GJu
+        // <GJu>
         if (!isnan(W_bf_updates1_sum) && !isinf(W_bf_updates1_sum) && !isnan(W_ts_updates1_sum) && !isinf(W_ts_updates1_sum) &&
             !isnan(W_bf_updates2_sum) && !isinf(W_bf_updates2_sum) && !isnan(W_ts_updates2_sum) && !isinf(W_ts_updates2_sum)) {
             for (b = 0; b < vector_size; b++) {
@@ -334,16 +293,16 @@ void *glove_thread(void *vid) {
         gradsq_ts[vector_size + ts1] += fdiff2;
         gradsq_bf[vector_size + bf2] += fdiff2;
         gradsq_ts[vector_size + ts2] += fdiff2;
-        #endif
+        // </GJu>
     }
-    free(W_updates1);
-    free(W_updates2);
-    #if GJu
+    // free(W_updates1);
+    // free(W_updates2);
+    // <GJu>
     free(W_bf_updates1);
     free(W_ts_updates1);
     free(W_bf_updates2);
     free(W_ts_updates2);
-    #endif
+    // </GJu>
     
     fclose(fin);
     pthread_exit(NULL);
@@ -363,37 +322,37 @@ int save_params(int nb_iter) {
     char *word = malloc(sizeof(char) * MAX_STRING_LENGTH + 1);
     FILE *fid, *fout, *fgs;
 
-    #if GJu
+    // <GJu>
     char output_file_bf[MAX_STRING_LENGTH], output_file_ts[MAX_STRING_LENGTH],
         output_file_gsq_bf[MAX_STRING_LENGTH], output_file_gsq_ts[MAX_STRING_LENGTH];
     FILE *fout_bf, *fout_ts, *fgs_bf, *fgs_ts, *fid_bf, *fid_ts;
     char output_file2[MAX_STRING_LENGTH];
     FILE *fout2;
-    #endif
+    // </GJu>
     
     if (use_binary > 0) { // Save parameters in binary file
-        if (nb_iter <= 0)
-            sprintf(output_file,"%s.bin",save_W_file);
-        else
-            sprintf(output_file,"%s.%03d.bin",save_W_file,nb_iter);
+        // if (nb_iter <= 0)
+        //     sprintf(output_file,"%s.bin",save_W_file);
+        // else
+        //     sprintf(output_file,"%s.%03d.bin",save_W_file,nb_iter);
 
-        fout = fopen(output_file,"wb");
-        if (fout == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_file); return 1;}
-        for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) fwrite(&W[a], sizeof(real), 1,fout);
-        fclose(fout);
-        if (save_gradsq > 0) {
-            if (nb_iter <= 0)
-                sprintf(output_file_gsq,"%s.bin",save_gradsq_file);
-            else
-                sprintf(output_file_gsq,"%s.%03d.bin",save_gradsq_file,nb_iter);
+        // fout = fopen(output_file,"wb");
+        // if (fout == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_file); return 1;}
+        // for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) fwrite(&W[a], sizeof(real), 1,fout);
+        // fclose(fout);
+        // if (save_gradsq > 0) {
+        //     if (nb_iter <= 0)
+        //         sprintf(output_file_gsq,"%s.bin",save_gradsq_file);
+        //     else
+        //         sprintf(output_file_gsq,"%s.%03d.bin",save_gradsq_file,nb_iter);
 
-            fgs = fopen(output_file_gsq,"wb");
-            if (fgs == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_file); return 1;}
-            for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) fwrite(&gradsq[a], sizeof(real), 1,fgs);
-            fclose(fgs);
-        }
+        //     fgs = fopen(output_file_gsq,"wb");
+        //     if (fgs == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_file); return 1;}
+        //     for (a = 0; a < 2 * (long long)vocab_size * (vector_size + 1); a++) fwrite(&gradsq[a], sizeof(real), 1,fgs);
+        //     fclose(fgs);
+        // }
 
-        #if GJu
+        // <GJu>
         if (nb_iter <= 0) {
             sprintf(output_file_bf,"%s.bin",save_W_bf_file);
             sprintf(output_file_ts,"%s.bin",save_W_ts_file);
@@ -434,85 +393,85 @@ int save_params(int nb_iter) {
             fclose(fgs_bf);
             fclose(fgs_ts);
         }
-        #endif
+        // </GJu>
     }
     if (use_binary != 1) { // Save parameters in text file
-        if (nb_iter <= 0)
-            sprintf(output_file,"%s.txt",save_W_file);
-        else
-            sprintf(output_file,"%s.%03d.txt",save_W_file,nb_iter);
-        if (save_gradsq > 0) {
-            if (nb_iter <= 0)
-                sprintf(output_file_gsq,"%s.txt",save_gradsq_file);
-            else
-                sprintf(output_file_gsq,"%s.%03d.txt",save_gradsq_file,nb_iter);
+        // if (nb_iter <= 0)
+        //     sprintf(output_file,"%s.txt",save_W_file);
+        // else
+        //     sprintf(output_file,"%s.%03d.txt",save_W_file,nb_iter);
+        // if (save_gradsq > 0) {
+        //     if (nb_iter <= 0)
+        //         sprintf(output_file_gsq,"%s.txt",save_gradsq_file);
+        //     else
+        //         sprintf(output_file_gsq,"%s.%03d.txt",save_gradsq_file,nb_iter);
 
-            fgs = fopen(output_file_gsq,"wb");
-            if (fgs == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_file); return 1;}
-        }
-        fout = fopen(output_file,"wb");
-        if (fout == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_file); return 1;}
-        fid = fopen(vocab_file, "r");
-        sprintf(format,"%%%ds",MAX_STRING_LENGTH);
-        if (fid == NULL) {fprintf(stderr, "Unable to open file %s.\n",vocab_file); return 1;}
-        for (a = 0; a < vocab_size; a++) {
-            if (fscanf(fid,format,word) == 0) return 1;
-            // input vocab cannot contain special <unk> keyword
-            if (strcmp(word, "<unk>") == 0) return 1;
-            fprintf(fout, "%s",word);
-            if (model == 0) { // Save all parameters (including bias)
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b]);
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", W[(vocab_size + a) * (vector_size + 1) + b]);
-            }
-            if (model == 1) // Save only "word" vectors (without bias)
-                for (b = 0; b < vector_size; b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b]);
-            if (model == 2) // Save "word + context word" vectors (without bias)
-                for (b = 0; b < vector_size; b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b] + W[(vocab_size + a) * (vector_size + 1) + b]);
-            fprintf(fout,"\n");
-            if (save_gradsq > 0) { // Save gradsq
-                fprintf(fgs, "%s",word);
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fgs," %lf", gradsq[a * (vector_size + 1) + b]);
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fgs," %lf", gradsq[(vocab_size + a) * (vector_size + 1) + b]);
-                fprintf(fgs,"\n");
-            }
-            if (fscanf(fid,format,word) == 0) return 1; // Eat irrelevant frequency entry
-        }
+        //     fgs = fopen(output_file_gsq,"wb");
+        //     if (fgs == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_gradsq_file); return 1;}
+        // }
+        // fout = fopen(output_file,"wb");
+        // if (fout == NULL) {fprintf(stderr, "Unable to open file %s.\n",save_W_file); return 1;}
+        // fid = fopen(vocab_file, "r");
+        // sprintf(format,"%%%ds",MAX_STRING_LENGTH);
+        // if (fid == NULL) {fprintf(stderr, "Unable to open file %s.\n",vocab_file); return 1;}
+        // for (a = 0; a < vocab_size; a++) {
+        //     if (fscanf(fid,format,word) == 0) return 1;
+        //     // input vocab cannot contain special <unk> keyword
+        //     if (strcmp(word, "<unk>") == 0) return 1;
+        //     fprintf(fout, "%s",word);
+        //     if (model == 0) { // Save all parameters (including bias)
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b]);
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", W[(vocab_size + a) * (vector_size + 1) + b]);
+        //     }
+        //     if (model == 1) // Save only "word" vectors (without bias)
+        //         for (b = 0; b < vector_size; b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b]);
+        //     if (model == 2) // Save "word + context word" vectors (without bias)
+        //         for (b = 0; b < vector_size; b++) fprintf(fout," %lf", W[a * (vector_size + 1) + b] + W[(vocab_size + a) * (vector_size + 1) + b]);
+        //     fprintf(fout,"\n");
+        //     if (save_gradsq > 0) { // Save gradsq
+        //         fprintf(fgs, "%s",word);
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fgs," %lf", gradsq[a * (vector_size + 1) + b]);
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fgs," %lf", gradsq[(vocab_size + a) * (vector_size + 1) + b]);
+        //         fprintf(fgs,"\n");
+        //     }
+        //     if (fscanf(fid,format,word) == 0) return 1; // Eat irrelevant frequency entry
+        // }
 
-        if (use_unk_vec) {
-            real* unk_vec = (real*)calloc((vector_size + 1), sizeof(real));
-            real* unk_context = (real*)calloc((vector_size + 1), sizeof(real));
-            word = "<unk>";
+        // if (use_unk_vec) {
+        //     real* unk_vec = (real*)calloc((vector_size + 1), sizeof(real));
+        //     real* unk_context = (real*)calloc((vector_size + 1), sizeof(real));
+        //     word = "<unk>";
 
-            int num_rare_words = vocab_size < 100 ? vocab_size : 100;
+        //     int num_rare_words = vocab_size < 100 ? vocab_size : 100;
 
-            for (a = vocab_size - num_rare_words; a < vocab_size; a++) {
-                for (b = 0; b < (vector_size + 1); b++) {
-                    unk_vec[b] += W[a * (vector_size + 1) + b] / num_rare_words;
-                    unk_context[b] += W[(vocab_size + a) * (vector_size + 1) + b] / num_rare_words;
-                }
-            }
+        //     for (a = vocab_size - num_rare_words; a < vocab_size; a++) {
+        //         for (b = 0; b < (vector_size + 1); b++) {
+        //             unk_vec[b] += W[a * (vector_size + 1) + b] / num_rare_words;
+        //             unk_context[b] += W[(vocab_size + a) * (vector_size + 1) + b] / num_rare_words;
+        //         }
+        //     }
 
-            fprintf(fout, "%s",word);
-            if (model == 0) { // Save all parameters (including bias)
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", unk_vec[b]);
-                for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", unk_context[b]);
-            }
-            if (model == 1) // Save only "word" vectors (without bias)
-                for (b = 0; b < vector_size; b++) fprintf(fout," %lf", unk_vec[b]);
-            if (model == 2) // Save "word + context word" vectors (without bias)
-                for (b = 0; b < vector_size; b++) fprintf(fout," %lf", unk_vec[b] + unk_context[b]);
-            fprintf(fout,"\n");
+        //     fprintf(fout, "%s",word);
+        //     if (model == 0) { // Save all parameters (including bias)
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", unk_vec[b]);
+        //         for (b = 0; b < (vector_size + 1); b++) fprintf(fout," %lf", unk_context[b]);
+        //     }
+        //     if (model == 1) // Save only "word" vectors (without bias)
+        //         for (b = 0; b < vector_size; b++) fprintf(fout," %lf", unk_vec[b]);
+        //     if (model == 2) // Save "word + context word" vectors (without bias)
+        //         for (b = 0; b < vector_size; b++) fprintf(fout," %lf", unk_vec[b] + unk_context[b]);
+        //     fprintf(fout,"\n");
 
-            free(unk_vec);
-            free(unk_context);
-        }
+        //     free(unk_vec);
+        //     free(unk_context);
+        // }
 
-        fclose(fid);
-        fclose(fout);
-        if (save_gradsq > 0) fclose(fgs);
+        // fclose(fid);
+        // fclose(fout);
+        // if (save_gradsq > 0) fclose(fgs);
 
 
-        #if GJu
+        // <GJu>
         if (nb_iter <= 0) {
             sprintf(output_file_bf,"%s.txt",save_W_bf_file);
             sprintf(output_file_ts,"%s.txt",save_W_ts_file);
@@ -606,9 +565,9 @@ int save_params(int nb_iter) {
 
         // saving word vectors (base form vector + tagset vector)
         if (nb_iter <= 0)
-            sprintf(output_file2,"%s_2.txt",save_W_file);
+            sprintf(output_file2,"%s_words.txt",save_W_file);
         else
-            sprintf(output_file2,"%s.%03d_2.txt",save_W_file,nb_iter);
+            sprintf(output_file2,"%s_words.%03d.txt",save_W_file,nb_iter);
         fout2 = fopen(output_file2,"wb");
         if (fout2 == NULL) {fprintf(stderr, "Unable to open file (2) %s.\n",save_W_file); return 1;}
         fid = fopen(vocab_file, "r");
@@ -637,7 +596,7 @@ int save_params(int nb_iter) {
         }
         fclose(fid);
         fclose(fout2);
-        #endif
+        // </GJu>
     }
 	fprintf(stderr, "saving params ended\n");
     return 0;
@@ -649,10 +608,10 @@ int train_glove() {
     int save_params_return_code;
     int b;
     FILE *fin;
-    real total_cost = 0;
-    #if GJu
+    // real total_cost = 0;
+    // <GJu>
     real total_cost2 = 0;
-    #endif
+    // </GJu>
 
     fprintf(stderr, "TRAINING MODEL\n");
     
@@ -671,7 +630,7 @@ int train_glove() {
     if (verbose > 0) fprintf(stderr,"x_max: %lf\n", x_max);
     if (verbose > 0) fprintf(stderr,"alpha: %lf\n", alpha);
 
-	#if GJu
+	// <GJu>
     if (DEBUG > 1) {
         int ii, ii2;
         fprintf(stderr, "base form vectors examples:\n");
@@ -687,7 +646,7 @@ int train_glove() {
             fprintf(stderr, "\n");
         }
     }
-	#endif
+	// </GJu>
 
     pthread_t *pt = (pthread_t *)malloc(num_threads * sizeof(pthread_t));
     lines_per_thread = (long long *) malloc(num_threads * sizeof(long long));
@@ -697,29 +656,28 @@ int train_glove() {
     char time_buffer[80];
     // Lock-free asynchronous SGD
     for (b = 0; b < num_iter; b++) {
-        total_cost = 0;
+        // total_cost = 0;
         for (a = 0; a < num_threads - 1; a++) lines_per_thread[a] = num_lines / num_threads;
         lines_per_thread[a] = num_lines / num_threads + num_lines % num_threads;
         long long *thread_ids = (long long*)malloc(sizeof(long long) * num_threads);
         for (a = 0; a < num_threads; a++) thread_ids[a] = a;
         for (a = 0; a < num_threads; a++) pthread_create(&pt[a], NULL, glove_thread, (void *)&thread_ids[a]);
         for (a = 0; a < num_threads; a++) pthread_join(pt[a], NULL);
-        for (a = 0; a < num_threads; a++) total_cost += cost[a];
-        #if GJu
+        // for (a = 0; a < num_threads; a++) total_cost += cost[a];
+        // <GJu>
         total_cost2 = 0;
         for (a = 0; a < num_threads; a++) total_cost2 += cost2[a];
-        #endif
+        // </GJu>
         free(thread_ids);
 
         time(&rawtime);
         info = localtime(&rawtime);
         strftime(time_buffer,80,"%x - %I:%M.%S%p", info);
         // fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
-		#if GJu
-        fprintf(stderr, "%s, iter: %03d, cost: %lf, cost2: %lf\n", time_buffer,  b+1, total_cost/num_lines, total_cost2/num_lines);
-		#else
-		fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
-		#endif
+		// <GJu>
+        // fprintf(stderr, "%s, iter: %03d, cost: %lf, cost2: %lf\n", time_buffer,  b+1, total_cost/num_lines, total_cost2/num_lines);
+        fprintf(stderr, "%s, iter: %03d, cost2: %lf\n", time_buffer,  b+1, total_cost2/num_lines);
+		// </GJu>
 
         if (checkpoint_every > 0 && (b + 1) % checkpoint_every == 0) {
             fprintf(stderr,"    saving itermediate parameters for iter %03d...", b+1);
@@ -758,7 +716,7 @@ int main(int argc, char **argv) {
     save_gradsq_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
     int result = 0;
 
-    #if GJu
+    // <GJu>
     if (DEBUG > 0) fprintf(stderr, "Startint main program\n");
     base_forms_file     = malloc(sizeof(char) * MAX_STRING_LENGTH);
     tagsets_file        = malloc(sizeof(char) * MAX_STRING_LENGTH);
@@ -767,7 +725,7 @@ int main(int argc, char **argv) {
     save_W_ts_file      = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_gradsq_bf_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
     save_gradsq_ts_file = malloc(sizeof(char) * MAX_STRING_LENGTH);
-    #endif
+    // </GJu>
     
     if (argc == 1) {
         printf("GloVe: Global Vectors for Word Representation, v0.2\n");
@@ -816,14 +774,14 @@ int main(int argc, char **argv) {
         if ((i = find_arg((char *)"-vector-size", argc, argv)) > 0) vector_size = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-iter", argc, argv)) > 0) num_iter = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-threads", argc, argv)) > 0) num_threads = atoi(argv[i + 1]);
-        cost  = malloc(sizeof(real) * num_threads);
+        // cost  = malloc(sizeof(real) * num_threads);
         if ((i = find_arg((char *)"-alpha", argc, argv)) > 0) alpha = atof(argv[i + 1]);
         if ((i = find_arg((char *)"-x-max", argc, argv)) > 0) x_max = atof(argv[i + 1]);
         if ((i = find_arg((char *)"-eta", argc, argv)) > 0) eta = atof(argv[i + 1]);
         if ((i = find_arg((char *)"-binary", argc, argv)) > 0) use_binary = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-model", argc, argv)) > 0) model = atoi(argv[i + 1]);
         if (model != 0 && model != 1) model = 2;
-        if ((i = find_arg((char *)"-save-gradsq", argc, argv)) > 0) save_gradsq = atoi(argv[i + 1]);
+        // if ((i = find_arg((char *)"-save-gradsq", argc, argv)) > 0) save_gradsq = atoi(argv[i + 1]);
         if ((i = find_arg((char *)"-vocab-file", argc, argv)) > 0) strcpy(vocab_file, argv[i + 1]);
         else strcpy(vocab_file, (char *)"vocab.txt");
         if ((i = find_arg((char *)"-save-file", argc, argv)) > 0) strcpy(save_W_file, argv[i + 1]);
@@ -833,11 +791,13 @@ int main(int argc, char **argv) {
             save_gradsq = 1;
         }
         else if (save_gradsq > 0) strcpy(save_gradsq_file, (char *)"gradsq");
+        sprintf(save_gradsq_bf_file,"%s_bf",save_gradsq_file);
+        sprintf(save_gradsq_ts_file,"%s_ts",save_gradsq_file);
         if ((i = find_arg((char *)"-input-file", argc, argv)) > 0) strcpy(input_file, argv[i + 1]);
         else strcpy(input_file, (char *)"cooccurrence.shuf.bin");
         if ((i = find_arg((char *)"-checkpoint-every", argc, argv)) > 0) checkpoint_every = atoi(argv[i + 1]);
 
-        #if GJu
+        // <GJu>
         cost2 = malloc(sizeof(real) * num_threads);
         if ((i = find_arg((char *)"-connect-file", argc, argv)) > 0) strcpy(connect_file, argv[i + 1]);
         else strcpy(connect_file, (char *)"connect.txt");
@@ -847,12 +807,10 @@ int main(int argc, char **argv) {
         else strcpy(tagsets_file, (char *)"tagsets.txt");
         if ((i = find_arg((char *)"-debug", argc, argv)) > 0) DEBUG = atoi(argv[i + 1]);
 		if ((i = find_arg((char *)"-save-bf-file", argc, argv)) > 0) strcpy(save_W_bf_file, argv[i + 1]);
-        //else strcpy(save_W_bf_file, (char *)"vectors_bf");
 		else sprintf(save_W_bf_file,"%s_bf",save_W_file);
  		if ((i = find_arg((char *)"-save-ts-file", argc, argv)) > 0) strcpy(save_W_ts_file, argv[i + 1]);
-        //else strcpy(save_W_ts_file, (char *)"vectors_ts");
 		else sprintf(save_W_ts_file,"%s_ts",save_W_file);
-        #endif
+        // </GJu>
         if (DEBUG > 0) fprintf(stderr, "Arguments checked\nReading vocab file\n");
         
         vocab_size = 0;
@@ -861,8 +819,8 @@ int main(int argc, char **argv) {
         while ((i = getc(fid)) != EOF) if (i == '\n') vocab_size++; // Count number of entries in vocab_file
         fclose(fid);
 
-        #if GJu
-        if (DEBUG > 0) fprintf(stderr, "Allocating memory for word_bf_ts.\n");
+        // <GJu>
+        if (DEBUG > 0) fprintf(stderr, "Allocating memory for word_bf_ts\n");
         long long connect_size = 0, a; // connect_size should be same as vocab_size
         a = posix_memalign((void **)&word_bf_ts, 128, 2 * vocab_size * sizeof(long long));
         if (word_bf_ts == NULL) {
@@ -874,13 +832,12 @@ int main(int argc, char **argv) {
         if (fid == NULL) {fprintf(stderr, "Unable to open connect file %s.\n",connect_file); return 1;}
 
         for (i = 0; i < vocab_size; i++) {
-            if (fscanf(fid,"%lld %lld", &word_bf_ts[2 * i], &word_bf_ts[2 * i  + 1])  < 2) { // nie udalo sie :(
+            if (fscanf(fid,"%lld %lld", &word_bf_ts[2 * i], &word_bf_ts[2 * i  + 1])  < 2) {
                 fprintf(stderr, "Connect file has different number of lines than vocab file\n");
                 exit(1);
             }
         }
         fclose(fid);
-        
 
         if (DEBUG > 0) fprintf(stderr, "Reading base forms file\n");
         base_forms_size = 0;
@@ -899,37 +856,28 @@ int main(int argc, char **argv) {
 		// tasets file might consist only of empty tagset, then tagsets_size will be 0
 		tagsets_size += (tagsets_size == 0);
         if (DEBUG > 0) fprintf(stderr, "tagsets_size = %lld\n", tagsets_size);
-
-        // DO USUNIECIA, TYLKO TEST
-        if (DEBUG > 1) {
-            int ii, ii2;
-            fprintf(stderr, "word_bf_ts examples:\n");
-            for (ii = 0; ii < 20; ii++)
-                fprintf(stderr, "%d: %lld, %lld\n", ii, word_bf_ts[2*ii + 0], word_bf_ts[2*ii + 1]);
-        }
-
-        #endif
+        // </GJu>
 
         if (DEBUG > 0) fprintf(stderr, "Starting training\n");
         result = train_glove();
-        free(cost);
-        #if GJu
+        // free(cost);
+        // <GJu>
         free(cost2);
-        #endif        
+        // </GJu>        
     }
     free(vocab_file);
     free(input_file);
     free(save_W_file);
     free(save_gradsq_file);
 
-    #if GJu
+    // <GJu>
     free(base_forms_file);
     free(tagsets_file);
     free(save_W_bf_file);
     free(save_W_ts_file);
     free(save_gradsq_bf_file);
     free(save_gradsq_ts_file);
-    #endif
+    // </GJu>
 
     return result;
 }
