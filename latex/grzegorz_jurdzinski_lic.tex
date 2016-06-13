@@ -118,14 +118,14 @@ where $n$ is dimensionality of vectors. \textbf{Pominąć obliczenia? Lepiej by 
 
 For learning separate vectors for base forms and tagsets I replaced word vectors with sums of vectors of it's forms, resulting with following cost function:
 \begin{equation}\label{cost_function_my}
-J = \sum_{i,j=1}^V f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2
+J^{(2)} = \sum_{i,j=1}^V f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2
 \end{equation}
 where $w_i$ and $v_i$ are vectors of base form and tagset of word $i$ (analogically for context word and biases).
 
-Let $J_{ij}^2$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}. Than we have:
+Let $J_{ij}^{(2)}$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}. Than we have:
 \begin{equation}\label{derivative_my}
 \begin{split}
-& \frac{\partial J_{ij}^2}{\partial w_{i,k}} = \frac{\partial}{\partial w_{i,k}} f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2 \\
+& \frac{\partial J_{ij}^{(2)}}{\partial w_{i,k}} = \frac{\partial}{\partial w_{i,k}} f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2 \\
 &= \text{fdiff} \cdot \frac{\partial}{\partial w_{i,k}} \left( \sum_{l=1}^n (w_{i,l} + v_{i,l}) (\tilde{w}_{j,l} \tilde{v}_{j,l}) + \cancel{(b_i^w + b_i^v)} + \cancel{(\tilde{b}_j^w + \tilde{b}_j^v)} + \cancel{\log X_{ij}} \right) \\
 &= \text{fdiff} \cdot \frac{\partial}{\partial w_{i,k}} (w_{i,k} \tilde{w}_{j,k} + w_{i,k} \tilde{v}_{j,k} + \cancel{v_{i,k} \tilde{w}_{j,k}} + \cancel{v_{i,k} \tilde{v}_{j,k}}) \\
 &= \text{fdiff} \cdot (\tilde{w}_{j,k} + \tilde{v}_{j,k})
@@ -133,20 +133,20 @@ Let $J_{ij}^2$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}. Th
 \end{equation}
 (analogically for other vectors and biases). \textbf{j.w., te obliczenia trzeba będzie chyba potem wyrzucić, ale na razie zostawiam.}
 
-\textbf{TODO: ta część nie jest jeszcze dokończona}
+I have set $x_{\max} = 100$ and $\alpha = 3/4$ since these were the values that gave best results for GloVe.
 
 \chapter{Experiments}
 
 \section{Corpora and training details}
+For Polish language I have trained my model on 2016 Wikipedia dump with over 300 billion words. I lowercase the corpus and remove punctuation marks with simple script, build a vocabulary of words appearing in corpus at least 20 times (resulting with over 650 million words vocabulary). Then I build co-occurrence matrix $X$. When constructing it size of context window must be chosen. \textbf{zarówno co do window size, jak i vector dimension -- fajnie by było przetestować kilka rozmiarów, ale jak nie będzie na to czasu, to co wybrać? jak na razie mielę coś na komputerach w II dla window\_size = 15 i kilku rozmiarów wektorów, wyniki zapisuję do plików}
 
+For all experiments I set $x_{\max} = 100$ and $\alpha = 3/4$. The model is trained using AdaGrad, stochastically sampling non-zero elements from $X$ (co-occurrences are randomly shuffled after counting and before starting learning), with initial learning rate set to $0.05$.
 
 \section{Tests}
 
 
 
 \chapter{Conclusion}
-
-\section{Follow-up work}
 
 
 
