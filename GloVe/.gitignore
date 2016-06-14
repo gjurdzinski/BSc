@@ -49,5 +49,5 @@ overflow*
 foo*.txt
 
 corpus_and_stuff/*
-vectors/*
+vectors*/*
 
