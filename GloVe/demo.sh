@@ -15,11 +15,11 @@ SAVE_FILE=vectors/vectors
 VERBOSE=2
 MEMORY=4.0
 VOCAB_MIN_COUNT=15
-VECTOR_SIZE=100
+VECTOR_SIZE=25
 MAX_ITER=15
-WINDOW_SIZE=15
-BINARY=2
-NUM_THREADS=12
+WINDOW_SIZE=10
+BINARY=0
+NUM_THREADS=4
 X_MAX=100
 BASE_FORMS_FILE=corpus_and_stuff/base_forms.txt
 TAGSETS_FILE=corpus_and_stuff/tagsets.txt
@@ -28,31 +28,31 @@ GET_FORMS_SCRIPT=../scripts/get_forms.py
 POLIMORF_FILE=../polimorfologik/polimorfologik-2.1-lowercase.txt
 
 
-echo ""
-echo "$ $BUILDDIR/vocab_count -min-count $VOCAB_MIN_COUNT -verbose $VERBOSE < $CORPUS > $VOCAB_FILE"
-$BUILDDIR/vocab_count -min-count $VOCAB_MIN_COUNT -verbose $VERBOSE < $CORPUS > $VOCAB_FILE
-grep -ax '.*' $VOCAB_FILE > temp.txt
-mv temp.txt $VOCAB_FILE
-echo "Vocabulary size after filering:"
-wc -l $VOCAB_FILE
-echo ""
+#echo ""
+#echo "$ $BUILDDIR/vocab_count -min-count $VOCAB_MIN_COUNT -verbose $VERBOSE < $CORPUS > $VOCAB_FILE"
+#$BUILDDIR/vocab_count -min-count $VOCAB_MIN_COUNT -verbose $VERBOSE < $CORPUS > $VOCAB_FILE
+#grep -ax '.*' $VOCAB_FILE > temp.txt
+#mv temp.txt $VOCAB_FILE
+#echo "Vocabulary size after filering:"
+#wc -l $VOCAB_FILE
+#echo ""
 
-echo "$ python $GET_FORMS_SCRIPT $POLIMORF_FILE_SCRIPT $VOCAB_FILE $BASE_FORMS_FILE $TAGSETS_FILE $CONNECT_FILE 2 2> not_found.txt"
-python $GET_FORMS_SCRIPT $POLIMORF_FILE $VOCAB_FILE temp.txt $TAGSETS_FILE $CONNECT_FILE 2 2> not_found.txt
-echo ""
+#echo "$ python $GET_FORMS_SCRIPT $POLIMORF_FILE_SCRIPT $VOCAB_FILE $BASE_FORMS_FILE $TAGSETS_FILE $CONNECT_FILE 2 2> not_found.txt"
+#python $GET_FORMS_SCRIPT $POLIMORF_FILE $VOCAB_FILE temp.txt $TAGSETS_FILE $CONNECT_FILE 2 2> not_found.txt
+#echo ""
 # some base forms might have space and it's problem when reading string. without this replacement it would be necessare to check it in glove.c
-tr ' ' '_' < temp.txt > $BASE_FORMS_FILE
-rm temp.txt
+#tr ' ' '_' < temp.txt > $BASE_FORMS_FILE
+#rm temp.txt
 
-echo "$ $BUILDDIR/cooccur -memory $MEMORY -vocab-file $VOCAB_FILE -verbose $VERBOSE -window-size $WINDOW_SIZE < $CORPUS > $COOCCURRENCE_FILE"
-$BUILDDIR/cooccur -memory $MEMORY -vocab-file $VOCAB_FILE -verbose $VERBOSE -window-size $WINDOW_SIZE < $CORPUS > $COOCCURRENCE_FILE
+#echo "$ $BUILDDIR/cooccur -memory $MEMORY -vocab-file $VOCAB_FILE -verbose $VERBOSE -window-size $WINDOW_SIZE < $CORPUS > $COOCCURRENCE_FILE"
+#$BUILDDIR/cooccur -memory $MEMORY -vocab-file $VOCAB_FILE -verbose $VERBOSE -window-size $WINDOW_SIZE < $CORPUS > $COOCCURRENCE_FILE
 
-echo "$ $BUILDDIR/shuffle -memory $MEMORY -verbose $VERBOSE < $COOCCURRENCE_FILE > $COOCCURRENCE_SHUF_FILE"
-$BUILDDIR/shuffle -memory $MEMORY -verbose $VERBOSE < $COOCCURRENCE_FILE > $COOCCURRENCE_SHUF_FILE
+#echo "$ $BUILDDIR/shuffle -memory $MEMORY -verbose $VERBOSE < $COOCCURRENCE_FILE > $COOCCURRENCE_SHUF_FILE"
+#$BUILDDIR/shuffle -memory $MEMORY -verbose $VERBOSE < $COOCCURRENCE_FILE > $COOCCURRENCE_SHUF_FILE
 
 #echo "$ $BUILDDIR/glove -save-file $SAVE_FILE -threads $NUM_THREADS -input-file $COOCCURRENCE_SHUF_FILE -x-max $X_MAX -iter $MAX_ITER -vector-size $VECTOR_SIZE -binary $BINARY -vocab-file $VOCAB_FILE -verbose $VERBOSE"
 echo "$ $BUILDDIR/glove -save-file $SAVE_FILE -threads $NUM_THREADS -input-file $COOCCURRENCE_SHUF_FILE -x-max $X_MAX -iter $MAX_ITER -vector-size $VECTOR_SIZE -binary $BINARY -vocab-file $VOCAB_FILE -base-forms-file $BASE_FORMS_FILE -tagsets-file $TAGSETS_FILE -connect-file $CONNECT_FILE -verbose $VERBOSE -debug 1 -checkpoint-every $CHECKPOINT_EVERY"
-$BUILDDIR/glove -save-file $SAVE_FILE -threads $NUM_THREADS -input-file $COOCCURRENCE_SHUF_FILE -x-max $X_MAX -iter $MAX_ITER -vector-size $VECTOR_SIZE -binary $BINARY -vocab-file $VOCAB_FILE -base-forms-file $BASE_FORMS_FILE -tagsets-file $TAGSETS_FILE -connect-file $CONNECT_FILE -verbose $VERBOSE -debug 1
+$BUILDDIR/glove -save-file $SAVE_FILE -threads $NUM_THREADS -input-file $COOCCURRENCE_SHUF_FILE -x-max $X_MAX -iter $MAX_ITER -vector-size $VECTOR_SIZE -binary $BINARY -vocab-file $VOCAB_FILE -base-forms-file $BASE_FORMS_FILE -tagsets-file $TAGSETS_FILE -connect-file $CONNECT_FILE -verbose $VERBOSE -debug 0
 
 
 if [ "$CORPUS" = 'text8' ]; then
