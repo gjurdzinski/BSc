@@ -587,7 +587,8 @@ int save_params(int nb_iter) {
             if (fscanf(fid,format,word) == 0) return 1;
             // input vocab cannot contain special <unk> keyword
             if (strcmp(word, "<unk>") == 0) return 1;
-            fprintf(fout_words, "%s",word);
+            fprintf(fout_words , "%s",word);
+            fprintf(fout_sumall, "%s",word);
             if (model == 0) { // Save all parameters (including bias)
                 for (b = 0; b < (vector_size + 1); b++) {
                     fprintf(fout_words ," %lf", W_bf[bf1 + b] + W_ts[ts1 + b]);
@@ -608,7 +609,8 @@ int save_params(int nb_iter) {
                     fprintf(fout_words ," %lf", W_bf[bf1 + b] + W_ts[ts1 + b] + W_bf[bf2 + b] + W_bf[ts2 + b]);
                     fprintf(fout_sumall," %lf", W_bf[bf1 + b] + W_ts[ts1 + b] + W_bf[bf2 + b] + W_bf[ts2 + b] + W[l1 + b] + W[l2 + b]);
                 }
-            fprintf(fout_words,"\n");
+            fprintf(fout_words ,"\n");
+			fprintf(fout_sumall,"\n");
             if (fscanf(fid,format,word) == 0) return 1; // Eat irrelevant frequency entry
         }
         fclose(fid);
