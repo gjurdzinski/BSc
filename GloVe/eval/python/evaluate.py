@@ -39,9 +39,10 @@ def evaluate_vectors(W, vocab, ivocab):
         'capital-common-countries.txt', 'capital-world.txt', 'currency.txt',
         'city-in-state.txt', 'family.txt', 'gram1-adjective-to-adverb.txt',
         'gram2-opposite.txt', 'gram3-comparative.txt', 'gram4-superlative.txt',
-        'gram5-present-participle.txt', 'gram6-nationality-adjective.txt',
-        'gram7-past-tense.txt', 'gram8-plural.txt', 'gram9-plural-verbs.txt', 'mianownik-dopelniacz.txt'
+        'gram6-nationality-adjective.txt', 'gram7-past-tense.txt', 'gram8-plural.txt',
+		'gram9-plural-verbs.txt', 'mianownik-dopelniacz-pl.txt'
         ]
+	# removed 'gram5-present-participle.txt'
     prefix = './eval/question-data/'
 
     # to avoid memory overflow, could be increased/decreased

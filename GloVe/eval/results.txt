@@ -1,0 +1,71 @@
+---------- VECTORS 50 SUMALL ----------
+grzegorz@asus ~/Documents/BSc/GloVe $ python eval/python/evaluate.py --vocab_file ~/Desktop/vectors/vocab.txt --vectors_file ~/Desktop/vectors/vectors_50/vectors_sumall.txt 
+capital-common-countries.txt:
+ACCURACY TOP1: 24.90% (126/506)
+capital-world.txt:
+ACCURACY TOP1: 24.16% (1074/4446)
+currency.txt:
+ACCURACY TOP1: 0.00% (0/808)
+city-in-state.txt:
+ACCURACY TOP1: 10.17% (251/2467)
+family.txt:
+ACCURACY TOP1: 14.62% (74/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 0.99% (8/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 4.68% (16/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 38.41% (381/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 23.40% (190/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 37.96% (607/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 20.42% (272/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 13.96% (186/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 41.88% (294/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 23.39% (80/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 17.46%  (1525/8733)
+Syntactic accuracy: 24.61%  (2034/8265)
+Total accuracy: 20.94%  (3559/16998)
+
+
+---------- VECTORS 50 OLD ----------
+grzegorz@asus ~/Documents/BSc/GloVe $ python eval/python/evaluate.py --vocab_file ~/Desktop/vectors/vocab.txt --vectors_file ~/Desktop/vectors/vectors_50/vectors.txt 
+capital-common-countries.txt:
+ACCURACY TOP1: 41.11% (208/506)
+capital-world.txt:
+ACCURACY TOP1: 31.31% (1392/4446)
+currency.txt:
+ACCURACY TOP1: 0.00% (0/808)
+city-in-state.txt:
+ACCURACY TOP1: 21.20% (523/2467)
+family.txt:
+ACCURACY TOP1: 21.74% (110/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 0.25% (2/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 5.26% (18/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 13.31% (132/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 2.34% (19/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 54.60% (873/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 8.63% (115/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 6.76% (90/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 40.60% (285/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 9.94% (34/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 25.57%  (2233/8733)
+Syntactic accuracy: 18.97%  (1568/8265)
+Total accuracy: 22.36%  (3801/16998)
+
