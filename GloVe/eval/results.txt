@@ -69,3 +69,38 @@ Semantic accuracy: 25.57%  (2233/8733)
 Syntactic accuracy: 18.97%  (1568/8265)
 Total accuracy: 22.36%  (3801/16998)
 
+
+---------- VECTORS 50 BF + TS ----------
+i265983@lab110-04:/pio/scratch/1/i265983/BSc/GloVe$ python eval/python/evaluate.py --vocab_file corpus_and_stuff/vocab.txt --vectors_file vectors_50/vectors_words.txt 
+capital-common-countries.txt:
+ACCURACY TOP1: 27.67% (140/506)
+capital-world.txt:
+ACCURACY TOP1: 19.39% (862/4446)
+currency.txt:
+ACCURACY TOP1: 0.37% (3/808)
+city-in-state.txt:
+ACCURACY TOP1: 6.40% (158/2467)
+family.txt:
+ACCURACY TOP1: 10.47% (53/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 2.22% (18/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 2.05% (7/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 64.11% (636/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 65.15% (529/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 34.83% (557/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 31.68% (422/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 36.71% (489/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 39.89% (280/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 39.18% (134/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 13.92%  (1216/8733)
+Syntactic accuracy: 37.17%  (3072/8265)
+Total accuracy: 25.23%  (4288/16998)

@@ -1,0 +1,348 @@
+------------------------------ VECTORS 100 OLD ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 68.58% (347/506)
+capital-world.txt:
+ACCURACY TOP1: 56.88% (2529/4446)
+currency.txt:
+ACCURACY TOP1: 0.00% (0/808)
+city-in-state.txt:
+ACCURACY TOP1: 40.94% (1010/2467)
+family.txt:
+ACCURACY TOP1: 33.99% (172/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.23% (10/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 5.26% (18/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 20.06% (199/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 4.56% (37/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 68.92% (1102/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 13.96% (186/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 10.14% (135/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 49.72% (349/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 17.54% (60/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 46.47%  (4058/8733)
+Syntactic accuracy: 25.36%  (2096/8265)
+Total accuracy: 36.20%  (6154/16998)
+
+
+------------------------------ VECTORS 100 SUMALL ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 50.40% (255/506)
+capital-world.txt:
+ACCURACY TOP1: 43.27% (1924/4446)
+currency.txt:
+ACCURACY TOP1: 0.62% (5/808)
+city-in-state.txt:
+ACCURACY TOP1: 18.00% (444/2467)
+family.txt:
+ACCURACY TOP1: 25.49% (129/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.60% (13/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 5.56% (19/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 54.84% (544/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 40.64% (330/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 57.22% (915/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 32.43% (432/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 28.60% (381/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 52.14% (366/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 35.67% (122/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 31.57%  (2757/8733)
+Syntactic accuracy: 37.77%  (3122/8265)
+Total accuracy: 34.59%  (5879/16998)
+
+
+------------------------------ VECTORS 100 BF + TS ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 35.38% (179/506)
+capital-world.txt:
+ACCURACY TOP1: 31.38% (1395/4446)
+currency.txt:
+ACCURACY TOP1: 0.50% (4/808)
+city-in-state.txt:
+ACCURACY TOP1: 11.23% (277/2467)
+family.txt:
+ACCURACY TOP1: 14.82% (75/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 2.09% (17/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 1.75% (6/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 70.26% (697/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 71.92% (584/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 46.84% (749/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 35.96% (479/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 37.61% (501/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 40.03% (281/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 36.55% (125/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 22.10%  (1930/8733)
+Syntactic accuracy: 41.61%  (3439/8265)
+Total accuracy: 31.59%  (5369/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.6) + TS(0.4) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 31.62% (160/506)
+capital-world.txt:
+ACCURACY TOP1: 27.91% (1241/4446)
+currency.txt:
+ACCURACY TOP1: 0.12% (1/808)
+city-in-state.txt:
+ACCURACY TOP1: 22.54% (556/2467)
+family.txt:
+ACCURACY TOP1: 15.61% (79/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 5.54% (45/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 1.75% (6/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 72.48% (719/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 67.24% (546/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 71.73% (1147/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 63.36% (844/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 70.05% (933/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 92.31% (648/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 69.01% (236/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 23.33%  (2037/8733)
+Syntactic accuracy: 62.00%  (5124/8265)
+Total accuracy: 42.13%  (7161/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.7) + TS(0.3) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 25.30% (128/506)
+capital-world.txt:
+ACCURACY TOP1: 22.09% (982/4446)
+currency.txt:
+ACCURACY TOP1: 0.00% (0/808)
+city-in-state.txt:
+ACCURACY TOP1: 18.08% (446/2467)
+family.txt:
+ACCURACY TOP1: 10.08% (51/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 4.68% (38/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 1.75% (6/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 73.89% (733/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 69.83% (567/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 61.91% (990/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 58.48% (779/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 68.54% (913/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 92.17% (647/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 68.71% (235/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 18.40%  (1607/8733)
+Syntactic accuracy: 59.38%  (4908/8265)
+Total accuracy: 38.33%  (6515/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.8) + TS(0.2) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 20.16% (102/506)
+capital-world.txt:
+ACCURACY TOP1: 17.54% (780/4446)
+currency.txt:
+ACCURACY TOP1: 0.00% (0/808)
+city-in-state.txt:
+ACCURACY TOP1: 15.08% (372/2467)
+family.txt:
+ACCURACY TOP1: 6.52% (33/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 3.33% (27/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 1.17% (4/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 66.13% (656/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 64.29% (522/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 46.53% (744/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 55.48% (739/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 67.19% (895/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 91.31% (641/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 69.01% (236/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 14.74%  (1287/8733)
+Syntactic accuracy: 54.01%  (4464/8265)
+Total accuracy: 33.83%  (5751/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.4) + TS(0.3) + OLD(0.3) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 55.34% (280/506)
+capital-world.txt:
+ACCURACY TOP1: 48.45% (2154/4446)
+currency.txt:
+ACCURACY TOP1: 0.50% (4/808)
+city-in-state.txt:
+ACCURACY TOP1: 23.63% (583/2467)
+family.txt:
+ACCURACY TOP1: 29.05% (147/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.48% (12/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 5.26% (18/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 63.91% (634/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 50.99% (414/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 71.54% (1144/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 50.83% (677/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 46.92% (625/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 87.04% (611/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 60.53% (207/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 36.28%  (3168/8733)
+Syntactic accuracy: 52.53%  (4342/8265)
+Total accuracy: 44.18%  (7510/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.3) + TS(0.3) + OLD(0.4) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 60.08% (304/506)
+capital-world.txt:
+ACCURACY TOP1: 50.07% (2226/4446)
+currency.txt:
+ACCURACY TOP1: 0.62% (5/808)
+city-in-state.txt:
+ACCURACY TOP1: 28.21% (696/2467)
+family.txt:
+ACCURACY TOP1: 32.41% (164/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.11% (9/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 6.14% (21/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 42.64% (423/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 25.86% (210/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 69.29% (1108/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 35.59% (474/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 26.28% (350/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 82.05% (576/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 36.26% (124/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 38.88%  (3395/8733)
+Syntactic accuracy: 39.87%  (3295/8265)
+Total accuracy: 39.36%  (6690/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.4) + TS(0.2) + OLD(0.4) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 59.68% (302/506)
+capital-world.txt:
+ACCURACY TOP1: 51.42% (2286/4446)
+currency.txt:
+ACCURACY TOP1: 0.50% (4/808)
+city-in-state.txt:
+ACCURACY TOP1: 26.10% (644/2467)
+family.txt:
+ACCURACY TOP1: 28.46% (144/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.85% (15/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 5.85% (20/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 52.02% (516/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 30.67% (249/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 71.73% (1147/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 35.06% (467/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 38.21% (509/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 78.92% (554/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 54.97% (188/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 38.70%  (3380/8733)
+Syntactic accuracy: 44.34%  (3665/8265)
+Total accuracy: 41.45%  (7045/16998)
+
+
+------------------------------ VECTORS 100 WEIGHTED BF(0.4) + TS(0.4) + OLD(0.2) ------------------------------
+capital-common-countries.txt:
+ACCURACY TOP1: 46.64% (236/506)
+capital-world.txt:
+ACCURACY TOP1: 42.78% (1902/4446)
+currency.txt:
+ACCURACY TOP1: 0.50% (4/808)
+city-in-state.txt:
+ACCURACY TOP1: 22.09% (545/2467)
+family.txt:
+ACCURACY TOP1: 27.08% (137/506)
+gram1-adjective-to-adverb.txt:
+ACCURACY TOP1: 1.72% (14/812)
+gram2-opposite.txt:
+ACCURACY TOP1: 4.68% (16/342)
+gram3-comparative.txt:
+ACCURACY TOP1: 69.35% (688/992)
+gram4-superlative.txt:
+ACCURACY TOP1: 60.96% (495/812)
+gram6-nationality-adjective.txt:
+ACCURACY TOP1: 69.42% (1110/1599)
+gram7-past-tense.txt:
+ACCURACY TOP1: 63.06% (840/1332)
+gram8-plural.txt:
+ACCURACY TOP1: 55.56% (740/1332)
+gram9-plural-verbs.txt:
+ACCURACY TOP1: 92.17% (647/702)
+mianownik-dopelniacz-pl.txt:
+ACCURACY TOP1: 59.65% (204/342)
+Questions seen/total: 90.08% (16998/18869)
+Semantic accuracy: 32.34%  (2824/8733)
+Syntactic accuracy: 57.52%  (4754/8265)
+Total accuracy: 44.58%  (7578/16998)
