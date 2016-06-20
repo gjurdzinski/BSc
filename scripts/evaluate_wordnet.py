@@ -1,4 +1,3 @@
-#!/home/grzegorz/ProgramFiles/anaconda2/bin/python2.7
 # -*- coding: utf-8 -*-
 
 import numpy as np
@@ -9,7 +8,7 @@ import codecs
 
 import sys
 import os
-sys.path.append(os.path.abspath("/home/grzegorz/Downloads/bhtsne"))
+sys.path.append(os.path.abspath("/pio/scratch/1/i265983/bhtsne"))
 import bhtsne
 
 
@@ -41,7 +40,7 @@ print 'PREPARING CONNECT'
 word_bf_ts = [[]]
 word_num = {}
 i = 1
-for line in codecs.open('/home/grzegorz/Desktop/vectors/word_bf_ts.txt', 'r', encoding='utf-8'):
+for line in codecs.open('/pio/scratch/1/i265983/BSc/GloVe/corpus_and_stuff/word_bf_ts.txt', 'r', encoding='utf-8'):
     spl = line.split(' ')
     word_bf_ts += [ map(lambda s: s.strip(), spl) ]
     word_num[spl[0]] = i
@@ -104,10 +103,10 @@ def evaluate_vectors(n=10):
 
 # ------------------------------ MAIN PROGRAM ------------------------------
 print 'EVALUATING VECTORS'
-vectors_path = '/home/grzegorz/Desktop/vectors/'
+vectors_path = '/pio/scratch/1/i265983/BSc/GloVe/'
 with codecs.open('wordnet_results.txt', 'w', encoding='utf-8') as out:
-	for vectors_size in [50, 100]: # potem dodac pozostale
-		for vectors_type in ['_weighted_4_2_4', '_weighted_4_3_3', '_weighted_3_3_4', '_weighted_5_2_3', '_weighted_5_3_2']:#['', '_sumall', '_words']:
+	for vectors_size in [50, 100, 200]:
+		for vectors_type in ['_weighted_4_2_4', '_weighted_4_3_3', '_weighted_3_3_4', '_weighted_5_2_3', '_weighted_5_3_2', '_weighted_bf']:
 			print 'LOADING VECTORS FROM: ' + vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt'
 			V = read_vectors(vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt')
 			V2d = np.array(list(bhtsne.bh_tsne(np.asarray(V.values()[:2500]), verbose=False)))

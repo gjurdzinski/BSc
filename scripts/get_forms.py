@@ -11,6 +11,8 @@
 # 
 # So i-th line of connect file has following form:
 # <base form line number> <tagset line number>
+# Example:
+# python get_forms.py ../polimorfologik/polimorfologik-2.1-lowercase.txt ../GloVe/vocab.txt base_forms.txt tagsets.txt connect.txt 2 2> not_found.txt
 
 import sys
 import codecs
