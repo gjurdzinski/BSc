@@ -107,13 +107,13 @@ print 'EVALUATING VECTORS'
 vectors_path = '/home/grzegorz/Desktop/vectors/'
 with codecs.open('wordnet_results.txt', 'w', encoding='utf-8') as out:
 	for vectors_size in [50, 100]: # potem dodac pozostale
-		for vectors_type in ['', '_sumall', '_words']:
+		for vectors_type in ['_weighted_4_2_4', '_weighted_4_3_3', '_weighted_3_3_4', '_weighted_5_2_3', '_weighted_5_3_2']:#['', '_sumall', '_words']:
 			print 'LOADING VECTORS FROM: ' + vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt'
 			V = read_vectors(vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt')
 			V2d = np.array(list(bhtsne.bh_tsne(np.asarray(V.values()[:2500]), verbose=False)))
 
 			out.write('RESULTS FOR ' + vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt\n')
-			for n in [5, 10, 15, 20]:
+			for n in [10]:#[5, 10, 15, 20]:
 				print '\tEVALUATING VECTORS FOR n = ' + str(n)
 				out.write('\tTesting ' + str(n) + ' closes words\n')
 				pop_res, rare_res = evaluate_vectors()

@@ -16,7 +16,7 @@ w_old= float(sys.argv[7])
 
 # get connect
 connect = [[]]
-for line in open('corpus_and_stuff/connect.txt', 'r'):
+for line in open('/home/grzegorz/Desktop/vectors/connect.txt', 'r'):
 	connect += [map(int, line.split(' '))]
 
 print 'connect.txt read'

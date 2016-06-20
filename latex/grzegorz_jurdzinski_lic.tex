@@ -135,6 +135,8 @@ Let $J_{ij}^{(2)}$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}
 
 I have set $x_{\max} = 100$ and $\alpha = 3/4$ since these were the values that gave best results for GloVe.
 
+\textbf{Gdzieś można będzie potem wrzucić wykresy z wektorami}
+
 \chapter{Experiments}
 
 \section{Corpora and training details}
@@ -224,7 +226,7 @@ For this test I have used polish wordnet - \textit{Słowosieć}. \textbf{(tu wyp
 
 For my tests I have used shortest path distance in wordnet graph as word similarity measure. I have defined test set, consisting of 72 popular words an 64 rare words. For each of them I have found 5-20 closest word vectors. Then I have computed average distance of their base forms (wordnet contains only base forms of words) in wordnet graph from starting word.
 
-Again, I have tested regular GloVe vecotrs, sums of base and grammatical forms and sums of all three. Results are presented in Table \ref{results_wordnet}. I have tested it for closes 10 words.
+Again, I have tested regular GloVe vectors, sums of base and grammatical forms and sums of all three. Results are presented in Table \ref{results_wordnet}. I have tested it for closes 10 words.
 
 \begin{table}
 \centering
@@ -235,7 +237,7 @@ GloVe & 50 & 10 & 2.478 & 1.732 & 2.162 \\
 BF+TS & 50 & 10 & 3.011 & 2.521 & 2.748 \\
 BF+TS+word & 50 & 10 & 2.907 & 2.512 & 2.719 \\ \hline
 GloVe & 100 & 10 & 2.612 & 1.824 & 2.272 \\
-BF+TS & 100 & 10 & ? & ? & ? \\
+BF+TS & 100 & 10 & 2.904 & 2.476 & 2.674 \\
 BF+TS+word & 100 & 10 & 2.907 & 2.215 & 2.563 \\ \hline
 GloVe & 200 & 10 & ? & ? & ? \\
 BF+TS & 200 & 10 & ? & ? & ? \\
