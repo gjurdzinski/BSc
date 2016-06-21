@@ -1,0 +1,390 @@
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+	Testing 10 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+	Testing 20 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_sumall.txt
+	Testing 5 closes words
+		Result for popular: 2.90714285714
+		Result for rare:    2.51181102362
+		Result overall:     2.7191011236
+	Testing 10 closes words
+		Result for popular: 2.90714285714
+		Result for rare:    2.51181102362
+		Result overall:     2.7191011236
+	Testing 20 closes words
+		Result for popular: 2.90714285714
+		Result for rare:    2.51181102362
+		Result overall:     2.7191011236
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_words.txt
+	Testing 5 closes words
+		Result for popular: 3.01183431953
+		Result for rare:    2.52162849873
+		Result overall:     2.74829001368
+	Testing 10 closes words
+		Result for popular: 3.01183431953
+		Result for rare:    2.52162849873
+		Result overall:     2.74829001368
+	Testing 20 closes words
+		Result for popular: 3.01183431953
+		Result for rare:    2.52162849873
+		Result overall:     2.74829001368
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors.txt
+	Testing 5 closes words
+		Result for popular: 2.47818499127
+		Result for rare:    1.73159144893
+		Result overall:     2.16197183099
+	Testing 10 closes words
+		Result for popular: 2.47818499127
+		Result for rare:    1.73159144893
+		Result overall:     2.16197183099
+	Testing 20 closes words
+		Result for popular: 2.47818499127
+		Result for rare:    1.73159144893
+		Result overall:     2.16197183099
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_4_2_4.txt
+	Testing 5 closes words
+		Result for popular: 2.38631346578
+		Result for rare:    1.72106824926
+		Result overall:     2.10253164557
+	Testing 10 closes words
+		Result for popular: 2.38631346578
+		Result for rare:    1.72106824926
+		Result overall:     2.10253164557
+	Testing 20 closes words
+		Result for popular: 2.38631346578
+		Result for rare:    1.72106824926
+		Result overall:     2.10253164557
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_4_3_3.txt
+	Testing 5 closes words
+		Result for popular: 2.42105263158
+		Result for rare:    1.63988095238
+		Result overall:     2.08150064683
+	Testing 10 closes words
+		Result for popular: 2.42105263158
+		Result for rare:    1.63988095238
+		Result overall:     2.08150064683
+	Testing 20 closes words
+		Result for popular: 2.42105263158
+		Result for rare:    1.63988095238
+		Result overall:     2.08150064683
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_3_3_4.txt
+	Testing 5 closes words
+		Result for popular: 2.45765765766
+		Result for rare:    1.91831683168
+		Result overall:     2.23044838373
+	Testing 10 closes words
+		Result for popular: 2.45765765766
+		Result for rare:    1.91831683168
+		Result overall:     2.23044838373
+	Testing 20 closes words
+		Result for popular: 2.45765765766
+		Result for rare:    1.91831683168
+		Result overall:     2.23044838373
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_5_2_3.txt
+	Testing 5 closes words
+		Result for popular: 2.00677966102
+		Result for rare:    1.14782608696
+		Result overall:     1.63047619048
+	Testing 10 closes words
+		Result for popular: 2.00677966102
+		Result for rare:    1.14782608696
+		Result overall:     1.63047619048
+	Testing 20 closes words
+		Result for popular: 2.00677966102
+		Result for rare:    1.14782608696
+		Result overall:     1.63047619048
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_5_3_2.txt
+	Testing 5 closes words
+		Result for popular: 1.79230769231
+		Result for rare:    0.987341772152
+		Result overall:     1.40845070423
+	Testing 10 closes words
+		Result for popular: 1.79230769231
+		Result for rare:    0.987341772152
+		Result overall:     1.40845070423
+	Testing 20 closes words
+		Result for popular: 1.79230769231
+		Result for rare:    0.987341772152
+		Result overall:     1.40845070423
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_50/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+	Testing 10 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+	Testing 20 closes words
+		Result for popular: 0.11320754717
+		Result for rare:    0.694915254237
+		Result overall:     0.419642857143
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+	Testing 10 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+	Testing 20 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_sumall.txt
+	Testing 5 closes words
+		Result for popular: 2.90717299578
+		Result for rare:    2.21489361702
+		Result overall:     2.5625
+	Testing 10 closes words
+		Result for popular: 2.90717299578
+		Result for rare:    2.21489361702
+		Result overall:     2.5625
+	Testing 20 closes words
+		Result for popular: 2.90717299578
+		Result for rare:    2.21489361702
+		Result overall:     2.5625
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_words.txt
+	Testing 5 closes words
+		Result for popular: 2.90429042904
+		Result for rare:    2.47578347578
+		Result overall:     2.67431192661
+	Testing 10 closes words
+		Result for popular: 2.90429042904
+		Result for rare:    2.47578347578
+		Result overall:     2.67431192661
+	Testing 20 closes words
+		Result for popular: 2.90429042904
+		Result for rare:    2.47578347578
+		Result overall:     2.67431192661
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors.txt
+	Testing 5 closes words
+		Result for popular: 2.61243144424
+		Result for rare:    1.82451923077
+		Result overall:     2.27206645898
+	Testing 10 closes words
+		Result for popular: 2.61243144424
+		Result for rare:    1.82451923077
+		Result overall:     2.27206645898
+	Testing 20 closes words
+		Result for popular: 2.61243144424
+		Result for rare:    1.82451923077
+		Result overall:     2.27206645898
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_4_2_4.txt
+	Testing 5 closes words
+		Result for popular: 2.18731988473
+		Result for rare:    1.43984962406
+		Result overall:     1.86296900489
+	Testing 10 closes words
+		Result for popular: 2.18731988473
+		Result for rare:    1.43984962406
+		Result overall:     1.86296900489
+	Testing 20 closes words
+		Result for popular: 2.18731988473
+		Result for rare:    1.43984962406
+		Result overall:     1.86296900489
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_4_3_3.txt
+	Testing 5 closes words
+		Result for popular: 2.17956656347
+		Result for rare:    1.44308943089
+		Result overall:     1.8611599297
+	Testing 10 closes words
+		Result for popular: 2.17956656347
+		Result for rare:    1.44308943089
+		Result overall:     1.8611599297
+	Testing 20 closes words
+		Result for popular: 2.17956656347
+		Result for rare:    1.44308943089
+		Result overall:     1.8611599297
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_3_3_4.txt
+	Testing 5 closes words
+		Result for popular: 2.47325102881
+		Result for rare:    1.83023872679
+		Result overall:     2.19235225956
+	Testing 10 closes words
+		Result for popular: 2.47325102881
+		Result for rare:    1.83023872679
+		Result overall:     2.19235225956
+	Testing 20 closes words
+		Result for popular: 2.47325102881
+		Result for rare:    1.83023872679
+		Result overall:     2.19235225956
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_5_2_3.txt
+	Testing 5 closes words
+		Result for popular: 1.73831775701
+		Result for rare:    1.2311827957
+		Result overall:     1.5025
+	Testing 10 closes words
+		Result for popular: 1.73831775701
+		Result for rare:    1.2311827957
+		Result overall:     1.5025
+	Testing 20 closes words
+		Result for popular: 1.73831775701
+		Result for rare:    1.2311827957
+		Result overall:     1.5025
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_5_3_2.txt
+	Testing 5 closes words
+		Result for popular: 1.38341968912
+		Result for rare:    1.1693989071
+		Result overall:     1.27925531915
+	Testing 10 closes words
+		Result for popular: 1.38341968912
+		Result for rare:    1.1693989071
+		Result overall:     1.27925531915
+	Testing 20 closes words
+		Result for popular: 1.38341968912
+		Result for rare:    1.1693989071
+		Result overall:     1.27925531915
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_100/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+	Testing 10 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+	Testing 20 closes words
+		Result for popular: 0.592592592593
+		Result for rare:    0.605263157895
+		Result overall:     0.599099099099
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
+	Testing 10 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
+	Testing 20 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_sumall.txt
+	Testing 5 closes words
+		Result for popular: 2.69623059867
+		Result for rare:    2.45316455696
+		Result overall:     2.58274231678
+	Testing 10 closes words
+		Result for popular: 2.69623059867
+		Result for rare:    2.45316455696
+		Result overall:     2.58274231678
+	Testing 20 closes words
+		Result for popular: 2.69623059867
+		Result for rare:    2.45316455696
+		Result overall:     2.58274231678
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_words.txt
+	Testing 5 closes words
+		Result for popular: 2.7299270073
+		Result for rare:    2.39032258065
+		Result overall:     2.54965753425
+	Testing 10 closes words
+		Result for popular: 2.7299270073
+		Result for rare:    2.39032258065
+		Result overall:     2.54965753425
+	Testing 20 closes words
+		Result for popular: 2.7299270073
+		Result for rare:    2.39032258065
+		Result overall:     2.54965753425
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors.txt
+	Testing 5 closes words
+		Result for popular: 2.55893536122
+		Result for rare:    1.47132169576
+		Result overall:     2.08845738943
+	Testing 10 closes words
+		Result for popular: 2.55893536122
+		Result for rare:    1.47132169576
+		Result overall:     2.08845738943
+	Testing 20 closes words
+		Result for popular: 2.55893536122
+		Result for rare:    1.47132169576
+		Result overall:     2.08845738943
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_4_2_4.txt
+	Testing 5 closes words
+		Result for popular: 2.1493902439
+		Result for rare:    1.34513274336
+		Result overall:     1.82129963899
+	Testing 10 closes words
+		Result for popular: 2.1493902439
+		Result for rare:    1.34513274336
+		Result overall:     1.82129963899
+	Testing 20 closes words
+		Result for popular: 2.1493902439
+		Result for rare:    1.34513274336
+		Result overall:     1.82129963899
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_4_3_3.txt
+	Testing 5 closes words
+		Result for popular: 2.2275862069
+		Result for rare:    1.29107981221
+		Result overall:     1.8310139165
+	Testing 10 closes words
+		Result for popular: 2.2275862069
+		Result for rare:    1.29107981221
+		Result overall:     1.8310139165
+	Testing 20 closes words
+		Result for popular: 2.2275862069
+		Result for rare:    1.29107981221
+		Result overall:     1.8310139165
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_3_3_4.txt
+	Testing 5 closes words
+		Result for popular: 2.65539112051
+		Result for rare:    1.58484848485
+		Result overall:     2.21544209215
+	Testing 10 closes words
+		Result for popular: 2.65539112051
+		Result for rare:    1.58484848485
+		Result overall:     2.21544209215
+	Testing 20 closes words
+		Result for popular: 2.65539112051
+		Result for rare:    1.58484848485
+		Result overall:     2.21544209215
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_5_2_3.txt
+	Testing 5 closes words
+		Result for popular: 1.53926701571
+		Result for rare:    1.1871657754
+		Result overall:     1.36507936508
+	Testing 10 closes words
+		Result for popular: 1.53926701571
+		Result for rare:    1.1871657754
+		Result overall:     1.36507936508
+	Testing 20 closes words
+		Result for popular: 1.53926701571
+		Result for rare:    1.1871657754
+		Result overall:     1.36507936508
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_5_3_2.txt
+	Testing 5 closes words
+		Result for popular: 1.36046511628
+		Result for rare:    1.0
+		Result overall:     1.17514124294
+	Testing 10 closes words
+		Result for popular: 1.36046511628
+		Result for rare:    1.0
+		Result overall:     1.17514124294
+	Testing 20 closes words
+		Result for popular: 1.36046511628
+		Result for rare:    1.0
+		Result overall:     1.17514124294
+RESULTS FOR /pio/scratch/1/i265983/BSc/GloVe/vectors_200/vectors_weighted_bf.txt
+	Testing 5 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
+	Testing 10 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
+	Testing 20 closes words
+		Result for popular: 0.433628318584
+		Result for rare:    0.546218487395
+		Result overall:     0.491379310345
