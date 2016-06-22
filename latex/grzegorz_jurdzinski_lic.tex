@@ -299,11 +299,11 @@ As it was expected, best results are scored for base form vectors -- this test e
 
 
 \chapter{Conclusion}
-In my work I have presented, implemented and tested method to enhance word vectors performance. Feeding model with additional information about base and grammatical forms of words allows it to extract semantic and syntactic information better. It also allows model to use corpus better -- occurrences of rare words in different forms are connected and we are able to gather more information about them.
+In my work I have presented, implemented and tested method to enhance word vectors performance. Feeding model with additional information about base and grammatical forms of words allows it to extract semantic and syntactic information better. It also allows model to use corpus better -- occurrences of rare words in different forms are connected and we are able to gather more information about them. I have also translated to Polish set of questions for words analogy test prepared by \citep{mikolov2013efficient} for testing my model and I have introduced new test basing on \textit{Słowosieć} \citep{wordnet}.
 
 Several improvements can still be tested. One of them can be syntactic tagging of corpus. \textbf{(chodzi o inteligentniejsze znajdowanie form podstawowych i bazowych -- nie wiem, jak to się ładnie nazywa)} In my work for each word I have chosen its base and grammatical form not regarding its context. If its grammatical form was ambiguous a tagset was created.
 
-Testing another models, like Skip-gram and CBOW \cite{mikolov2013efficient}, might also help to investigate capabilities of splitting word vectors. Although Word2Vec and GloVe models are somehow similar, the first one is more complex what might give the opportunity to capture language structure better.
+Testing another models, like Skip-gram and CBOW \citep{mikolov2013efficient}, might also help to investigate capabilities of splitting word vectors. Although Word2Vec and GloVe models are somehow similar, the first one is more complex what might give the opportunity to capture language structure better.
 
 
 %%%%% BIBLIOGRAFIA
