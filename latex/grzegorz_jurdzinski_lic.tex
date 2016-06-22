@@ -1,7 +1,7 @@
 % Opcje klasy 'iithesis' opisane sa w komentarzach w pliku klasy. Za ich pomoca
 % ustawia sie przede wszystkim jezyk i rodzaj (lic/inz/mgr) pracy, oraz czy na
 % drugiej stronie pracy ma byc skladany wzor oswiadczenia o autorskim wykonaniu.
-\documentclass[declaration,shortabstract,english]{iithesis}
+\documentclass[declaration,shortabstract,english,hidelinks]{iithesis}
 
 \usepackage[utf8]{inputenc}
 
@@ -13,8 +13,8 @@
 % polecenia \fmlinebreak.
 \englishtitle   {Word embeddings\fmlinebreak for morphologically complex languages}
 \polishtitle    {Zanurzenia słów dla języków o~bogatej morfologii}
-\englishabstract{Recent methods for learning word embeddings, like GloVe or Word2Vec, succeeded in spatial representation of semantic and syntactic relations. In my work I extend GloVe by introducing separate vectors for base form and grammatical form of a word, using morphosyntactic dictionary for this. This allows vectors to capture properties of words better. I present model results for word analogy test and test baset on wordnet. \textbf{TODO: coś jeszcze napisać}}
-\polishabstract {Opracowane w~ostatnich latach metody uczenia zanurzeń słów, takie~jak GloVe czy Word2Vec, odniosły sukces w przestrzennym odwzorowaniu zależności semantycznych i syntaktycznych. W swojej pracy rozszerzam projekt GloVe o uczenie osobno wektorów dla części odpowiadającej formie bazowowej słowa i jego formie gramatycznej, wykorzystując w tym celu słownik morfosyntaktyczny. Pozwala to na lepsze odwzorowanie właściwości słów przez wektory. Prezentuję wyniki mojego modelu dla testu analogii słów oraz testu opartego na Słowosieci. \textbf{TODO: coś jeszcze napisać}}
+\englishabstract{Recent methods for learning word embeddings, like GloVe or Word2Vec, succeeded in spatial representation of semantic and syntactic relations. In my work I extend GloVe by introducing separate vectors for base form and grammatical form of a word, using morphosyntactic dictionary for this. This allows vectors to capture properties of words better. I present model results for word analogy test and I introduce new test based on wordnet.}
+\polishabstract {Opracowane w~ostatnich latach metody uczenia zanurzeń słów, takie~jak GloVe czy Word2Vec, odniosły sukces w przestrzennym odwzorowaniu zależności semantycznych i syntaktycznych. W swojej pracy rozszerzam projekt GloVe o uczenie osobno wektorów dla części odpowiadającej formie bazowowej słowa i jego formie gramatycznej, wykorzystując w tym celu słownik morfosyntaktyczny. Pozwala to na lepsze odwzorowanie właściwości słów przez wektory. Prezentuję wyniki mojego modelu dla testu analogii słów oraz wprowadzam nowy test oparty na Słowosieci.}
 % w pracach wielu autorow nazwiska mozna oddzielic poleceniem \and
 \author         {Grzegorz Jurdziński}
 % w przypadku kilku promotorow, lub koniecznosci podania ich afiliacji, linie
@@ -29,8 +29,13 @@
 %%%%% WLASNE DODATKOWE PAKIETY
 %
 %\usepackage{graphicx,listings,amsmath,amssymb,amsthm,amsfonts,tikz}
-\usepackage{amsmath}
+\usepackage{amsmath, amsfonts}
 \usepackage[makeroom]{cancel}
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\setcitestyle{round}
+%\usepackage[hidelinks]{hyperref} % usuwa ramki dookoła crossreferences
 %
 %%%%% WŁASNE DEFINICJE I POLECENIA
 %
@@ -48,36 +53,40 @@
 
 \chapter{Introduction}
 
-Word embedding methods assign vectors in continuous $n$-dimensional space to words from language. These can be used for various tasks, such as information retrieval (Manning et al., 2008), document classification (Sebastiani, 2002), question answering (Tellex et al., 2003), named entity recognition (Turian et al., 2010) and parsing (Socher et al., 2013). \textbf{Tak twierdzą autorzy glove'a, w swojej pracy nie podają szczegółów źródeł (nie umieszczają tego w ogóle w bibliografii), usunąć to?}
+Word embedding methods assign vectors in continuous $n$-dimensional space to words from language. These can be used for various tasks, such as information retrieval \citep{manning2008information}, document classification \citep{sebastiani2002machine}, question answering \citep{tellex2003quantitative}, named entity recognition \citep{turian2010word} and parsing \citep{socher2013parsing}.
 
-Most word vector methods are supposed to cluster words that have similar meaning and their performance was evaluated basing on experiments testing distance or angle between pairs of words. In \cite{word2vec} Mikolov et al. introduced more complex evaluation scheme. It is based on word analogies that examine finer structure of word vector space on various dimensions of difference. For example, the analogy \textit{"king is to queen as man is to woman"} should be encoded in vectors by equation \textit{vector("king") - vector("queen") = vector("man") - vector("woman")}. Indeed many of mentioned word embedding methods produce representations encoding such relations well.
+Most word vector methods are supposed to cluster words that have similar meaning and their performance was evaluated basing on experiments testing distance or angle between pairs of words. \cite{mikolov2013linguistic} introduce more complex evaluation scheme. It is based on word analogies that examine finer structure of word vector space on various dimensions of difference. For example, the analogy \textit{"king is to queen as man is to woman"} should be encoded in vectors by equation \textit{vector("king") - vector("queen") = vector("man") - vector("woman")}. Indeed many of mentioned word embedding methods produce representations encoding such relations well.
 
-Models like Word2Vec and GloVe receive worse scores on syntactic part of this test. The idea of my solution is to produce separate vectors for base form of a word and set of tags describing it's grammatical form (called tagset in further part of this work). For example for Polish word \textit{,,jabłek"} it's base form is \textit{,,jabłko"} and it's tagset is \textit{,,subst:pl:gen:n2"}. Such decomposition of a word can be obtained using morphosyntactic dictionaries (e.g. Polimorfologik for Polish). Than, during learning, vector for each word is represented as sum of vectors of it's base form and tagset.
+Models like Word2Vec \citep{mikolov2013distributed} and GloVe \citep{pennington2014glove} receive worse scores on syntactic part of this test. The idea of my solution is to produce separate vectors for base form of a word and set of tags describing its grammatical form (called tagset in further part of this work). For example for Polish word \textit{,,jabłek"} its base form is \textit{,,jabłko"} and its tagset is \textit{,,subst:pl:gen:n2"}. Such decomposition of a word can be obtained using morphosyntactic dictionaries (e.g. Polimorfologik for Polish). Than, during learning, vector for each word is represented as sum of vectors of its base form and tagset. One of benefits of such approach is giving the model a possibility to gather more information about rare words. Models mentioned above treat occurrences of the same word in different grammatical forms as separate words. For example there is no direct connection between \textit{,,jabłkami"} and \textit{,,jabłku"}. My model has common base form vector for them so it is able to make use out of each occurrence regardless its grammatical form.
 
 \section{Related work}
 
 Word embedding was analyzed and implemented in various works. I shortly describe some important examples below.
 \begin{itemize}
-	\item \textbf{Feedforward Neural Net Language Model (NNLM)} has been introduced in \cite{nnlm} by Bengio et al. To model the language it uses small neural network, which part is shared matrix of word vectors. NNLM consist of input, projection, hidden and output layers. In input layer $N$ previous words are encoded using 1-of-$V$ coding (where $V$ is size of the vocabulary), than it is projected to a projection layer $P$ that has dimensionality $N \cdot D$ (where $D$ is dimensionality of word vectors), using shared projection matrix. Between projection and hidden layer there is a dense connection and results of hidden layer are used by output layer to compute probability distribution over all words in the vocabulary using softmax function. Due to it's complexity, NNLM is not efficient enough for practical use.
-	\item \textbf{Word2Vec} consists of two models -- Continuous Bag-of-Words Model (CBOW) and Continuous Skip-gram Model (Skip-gram). It was introduced in \cite{word2vec} by Mikolov et al. Both models were based on NNLM. They consist of input, projection and output layer. CBOW, after projecting words to their vectors, averages them to one vector and uses output layer to predict word. Also, instead of predicting next word, after given $N$ words, it predicts middle word given words within certain range. Skip-gram model, instead of predicting word based on context, predicts context. Authors of Word2Vec made many improvements considering complexity of the model. They have replaced softmax with it's efficient approximations -- they have tested Hierarchical Softmax and Negative Sampling. This changes made models efficient enough for practical use.
-	\item \textbf{GloVe} is a model introduced in \cite{glove} by Pennington et al. Since my work is based on it, I describe it precisely in next chapter.
+	\item \textbf{Feedforward Neural Net Language Model (NNLM)} has been introduced by \cite{bengio2003neural}. To model the language it uses a small neural network, whose part is shared matrix of word vectors. NNLM consist of input, projection, hidden and output layers. In the input layer $N$ previous words are encoded using 1-of-$V$ coding (where $V$ is size of the vocabulary), then it is projected to a projection layer $P$ that has dimensionality $N \cdot D$ (where $D$ is the dimensionality of word vectors), using a shared projection matrix. Between projection and hidden layers there is a dense connection and results of the hidden layer are used by the output layer to compute a probability distribution over all words in the vocabulary using the softmax function. Due to its complexity, NNLM is not efficient enough for practical use.
+	\item \textbf{Word2Vec} \citep{mikolov2013efficient, mikolov2013distributed} consists of two models -- Continuous Bag-of-Words Model (CBOW) and Continuous Skip-gram Model (Skip-gram). Both models were based on NNLM. They consist of input, projection and output layers. CBOW, after projecting words to their vectors, averages them to one vector and uses an output layer to predict the word. Also, instead of predicting next word, after given $N$ words, it predicts middle word given words within certain range. Skip-gram model, instead of predicting a single word based on context, predicts the context itself. Authors of Word2Vec made many improvements with respect to the complexity of the model. They have replaced softmax with its efficient approximations -- they have tested Hierarchical Softmax and Negative Sampling \citep{mikolov2013distributed}. This changes made models efficient enough for practical use.
+	\item \textbf{GloVe} is a model introduced by \cite{pennington2014glove}. Since my work is based on it, I describe it precisely in next chapter.
 \end{itemize}
 
 
 \chapter{Extended GloVe model}
 
 \section{GloVe model}
-GloVe model, introduced in \cite{glove} by Pennington et al., utilizes two approaches to the problem -- matrix factorisation methods and shallow window-based methods. First one uses large matrix that capture statistical information about corpus, e.g. rows can correspond to terms, columns to documents in corpus and cells are numbers of occurrences of term in document. Examples of shallow window-based methods are NNLMs and Word2Vec. Their approach is to learn word representation which aim is to predict word given a local context window.
+GloVe model, introduced by \cite{pennington2014glove}, utilizes two approaches to the problem -- matrix factorisation methods and shallow window-based methods. First one uses large matrix that capture statistical information about corpus, e.g. rows can correspond to terms, columns to documents in corpus and cells are numbers of occurrences of term in document. Such approach is used by \cite{deerwester1990indexing} in latent semantic analysis (LSA). Examples of shallow window-based methods are NNLMs and Word2Vec. Their approach is to learn word representation which aim is to predict word given a local context window.
 
-First I establish some notation. Let $X$ be word-word co-occurrence counts matrix. $X_{ij}$ will be then number of times word $j$ occurs in context of word $i$. I will also distinguish word vectors and context vectors -- each word will be assigned two vectors. Let $w_i$ be word vector of word $i$ and $\tilde{w}_i$ be context vector of word $i$. Analogically let $b_i$ and $\tilde{b}_i$ be word and context biases for word $i$. \textbf{Czy tu opisywać motywację kolejnych wzorów GloVe, którą autorzy umieścili w paperze?} Authors of GloVe claim that word vectors should satisfy following equation:
+Before learning vectors  co-occurrence matrix $X$ is created basing on corpus. For that context window size is being chosen -- let's denote it as $ws$. We will say that word $j$ occurs in context of word $i$ if it occurs in corpus within $ws$ distance from $i$. $X \in \mathbb{N}^{V \times V}$ (where $V$ is size of vocabulary -- number of different words in corpus) is a word-word co-occurrence matrix, that means $X_{ij}$ is number of occurrences of word $j$ in context of word $i$. We will call word $j$ a \textit{context word}.
+
+Word vectors are leant basing and matrix $X$. For each word there are two separate vectors in GloVe -- \textit{word vector} and \textit{context vector}. Let $w_i$ be word vector of word $i$ and $\tilde{w}_i$ be context vector of word $i$. Analogically there are two biases for each word -- $b_i$ and $\tilde{b}_i$.
+
+Authors of GloVe claim that word vectors should satisfy following equation (\cite{pennington2014glove} give full justification for this formula):
 \begin{equation}\label{vec_equation}
-w_i^T \tilde{w}_k + b_i + \tilde{b}_k = \log(X_{ik})
+w_i^T \tilde{w}_j + b_i + \tilde{b}_j = \log(X_{ij})
 \end{equation}
-Casting \ref{vec_equation} as a least squares problem and introducing weighting function $f(X_{ij})$ into the cost function they received following model:
+For learning vectors equation \ref{vec_equation} is treated as least squares problem. This results with cost function defined as following:
 \begin{equation}\label{cost_function}
 J = \sum_{i,j=1}^V f \left( X_{ij} \right) \left( w_i^T \tilde{w}_k + b_i + \tilde{b}_k - \log X_{ik} \right)^2
 \end{equation}
-where $V$ is the size of vocabulary. According to Pennington et al. weighting function should satisfy following properties:
+where $f(X_{ij})$ is a weighting function. Main reason for introducing it is to prevent rare co-occurrences from influencing the model too strongly. According to Pennington et al. weighting function should satisfy following properties:
 \begin{enumerate}
 	\item $f(0) = 0$. If $f$ is viewed as a continuous function, it should vanish as $x \rightarrow 0$ fast enough that the $\lim_{x \rightarrow 0} f(x) \log^2 x$ is finite.
 	\item $f(x)$ should be non-decreasing so that rare co-occurrences are not overweighted.
@@ -93,17 +102,38 @@ f(x) =
 \end{equation}
 where $x_{\max}$ and $\alpha$ are left as free parameters. They have discovered that $x_{\max}$ does not influence the model strongly and were using $x_{\max} = 100$ for all their tests. They have also found that $\alpha = 3/4$ gives slight improvement over $\alpha = 1$.
 
-More detailed explanation and justification of these formulas is presented in \cite{glove}.
+Cost function \ref{cost_function} is minimized using AdaGrad algorithm \citep{duchi2011adagrad} -- variation of regular Gradient Descent. At each step a pair of words $i$ and $j$ is being chosen and their element of sum from cost function is being computed. Every parameter (vectors and biases) is being than updated using gradients. A full iteration of algorithm goes over all pairs of words. Program is beaing run for fixed number of iterations.
+
+Resulting vectors create many clusters -- words with similar meaning or grammatical form are grouped together. Unfortunately often syntactics of words is not represented by these clusters so words considering similar subject but with completely different grammatical form are close. Figure \ref{clusters_examples} shows some examples of clusters.
+
+%\begin{figure}
+%\begin{subfigure}{.5\textwidth}
+%  \centering
+%  \includegraphics[width=.95\linewidth]{vectors_300_regular_glove_chmura_pilka}
+%\end{subfigure}%
+%\begin{subfigure}{.5\textwidth}
+%  \centering
+%  \includegraphics[width=.95\linewidth]{vectors_300_regular_glove_chmura_imiona}
+%\end{subfigure}
+%\caption{Examples of words clusters projected by b-tsne projection \textbf{na razie wygląda tragicznie -- trzeba będzie zrobić lepsze rysunki}}
+%\label{clusters_examples}
+%\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=1.0\linewidth]{vectors_300_regular_glove_chmura_pilka}
+	\caption{Example of words cluster projected by b-tsne projection. Words are clustered by their subject but grammatical forms are mixed.}
+	\label{clusters_examples}
+\end{figure}
 
 \section{My extention}
-The main idea of my extension of GloVe model is to replace word vectors with vectors for base forms and tagsets. It requires finding base form and tagset for each word in vocabulary and changing the model itself.
+The main idea of my extension of GloVe model is to replace word vectors with vectors for base forms and tagsets -- for each word its vector will be sum of vectors of its base and grammatical form. It requires finding base form and tagset for each word in vocabulary and changing the model itself. Such approach gives less freedom to the model -- regular GloVe could easily place word vectors in most suitable place, here it is not always possible since base forms vectors and tagsets vectors are shared by various words -- but it also gives extra information which model can use.
 
 \subsection{Obtaining base forms and tagsets for words}
-For obtaining base forms and tagsets for words I have used morphosyntactic dictionaries, e.g. Polimorfologik for Polish. For each word it defines it's base form and set of tags describing it's syntactic form. If it's ambiguous, several tagsets, separated with plus sign, are defined. An example line of Polimorfologik looks like this:
+For obtaining base forms and tagsets for words I have used morphosyntactic dictionary Polimorfologik \citep{milkowski2016polimorfologik}. For each word it defines its base form and a set of tags describing its syntactic form. If its ambiguous, several tagsets, separated with plus sign, are defined. An example line of Polimorfologik looks like this:\\
 \centerline{\texttt{kot;kotami;subst:pl:inst:m1+subst:pl:inst:m2}}
-where columns are separated with semicolon, first column is base form, second is word and the third is set of tagsets describing word's possible syntactic forms.
+where columns are separated with semicolon, the first column is the base form, the second is the word and the third is set of tagsets describing word's possible syntactic forms.
 
-I have prepared script extracting base forms and tagsets for words from vocabulary, putting them in separate files and creating file that for each word contains line describing, in which lines are it's base form and tagset. For words not present in Polimorfologik I have set itself as it's base form and left with empty tagset (so all of them are assigned to the same tagset).
+I have prepared script extracting base forms and tagsets for words from vocabulary, putting them in separate files and creating file that for each word contains line describing, in which lines are its base form and tagset. For words not present in Polimorfologik I have set itself as its base form and left with empty tagset (so all of them are assigned to the same tagset). For words that were not found in the Polimorfologik I have used the word itself as the base form and assigned an empty grammatical tag. Therefore all unknown words are assigned to the same grammatical tagset. Please note that this doesn't preclude learning correct embeddings for words not found in Polimorfologik -- in fact, since the base form of such words is unique their embedding is not shared with other words and the model is free to place them whenever is appropriate in the embedding space so the results for these words should be similar to the regular GloVe.
 
 \subsection{Learning separate vectors}
 Introducing separate vectors for base forms and tagsets required changes in model. Firstly let's denote $J_{ij}$ as single element of sum from equation \ref{cost_function} for words $i$ and $j$. Let $\text{fdiff} = f \left( X_{ij} \right) \left( w_i^T \tilde{w}_k + b_i + \tilde{b}_k - \log X_{ik} \right)$ and $w_{i,k}$ be $k^{th}$ element of vector $w_i$. Than we have
@@ -116,7 +146,7 @@ Introducing separate vectors for base forms and tagsets required changes in mode
 \end{equation}
 where $n$ is dimensionality of vectors.
 
-For learning separate vectors for base forms and tagsets I replaced word vectors with sums of vectors of it's forms, resulting with following cost function:
+For learning separate vectors for base forms and tagsets I replaced word vectors with sums of vectors of its forms, resulting with following cost function:
 \begin{equation}\label{cost_function_my}
 J^{(2)} = \sum_{i,j=1}^V f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2
 \end{equation}
@@ -147,11 +177,13 @@ For all experiments I set $x_{\max} = 100$ and $\alpha = 3/4$. The model is trai
 \section{Tests}
 
 \subsection{Word analogies}
-In \cite{defrees_of_similarity} Mikolov et al. has proposed new technique to measure quality of word vector representations. It intends not only to check whether similar words are close to each other but also to investigate multiple degrees of similarity. This has been observed that words with the same grammatical form tend to spread among subspace of original vector space.
+It has been observed that words with the same grammatical form or similar meaning tend to spread among subspace of original vector space. This suggests that some part of vectors might be responsible for certain features of words. Basing on this observation \cite{mikolov2013linguistic} has proposed new technique to measure quality of word vector representations. It intends not only to check whether similar words are close to each other but also to investigate multiple degrees of similarity.
 
-Similarities of word vector representations apply not only to syntactic properties of words but also to semantic. In \cite{word2vec} describe word offset technique that uses simple algebraic operations applied to vectors . For example, as I have mentioned in the introduction, \textit{vector(,,king") - vector(,,man") + vector(,,woman")} results with a vector that is closest to vector representation of word \textit{queen}.
+Similarities of word vector representations apply not only to syntactic properties of words but also to semantic. \cite{mikolov2013efficient} describe word offset technique that uses simple algebraic operations applied to vectors . For example, as I have mentioned in the introduction, \textit{vector(,,king") - vector(,,man") + vector(,,woman")} results with a vector that is closest to vector representation of word \textit{queen}.
 
-To examine these regularities Mikolov et al. has introduced \textit{word analogy test}. It consists both of semantic and syntactic tests divided into categories. Each file consists of one type of regularity. In each line there are two pairs of words  For my needs I have translated files with these tests to Polish and extended with tests for regularities that are absent in English. Examples of each categories are presented in Table \ref{analogies_examples}. I have avoided multi-word entities (like \textit{New York}). Overall there are 8869 semantic and 10000 syntactic questions.
+To examine these regularities Mikolov et al. has introduced \textit{word analogy test}. It consists both of semantic and syntactic tests divided into categories. Each file consists of one type of regularity. In each line there are two pairs of words 
+
+For my needs I have translated files with these tests to Polish and extended with tests for regularities that are absent in English. Examples of each categories are presented in Table \ref{analogies_examples}. I have avoided multi-word entities (like \textit{New York}). Overall there are 8869 semantic and 10000 syntactic questions.
 
 \begin{table}
 \centering
@@ -181,9 +213,9 @@ I evaluate vectors accuracy for all question types and for each question type se
 
 GloVe model vectors score better results in semantic part of test. Learning separate vectors for base and grammatical forms of words give the model extra information about morphology. It results with much better scores for syntactic part of the word analogy test but it also lowers scores for semantic part.
 
-I have experimented with two ways of computing vector for each word -- adding vectors of it's base form and tagset (BF + TS) and adding also vector of the word itself (the one computed for regular GloVe; BF + TS + word). Similar technique to the second one was used in \cite{ox_morphology_vectors}. Results are presented in Table \ref{results_analogies}.
+I have experimented with two ways of computing vector for each word -- adding vectors of its base form and tagset (BF + TS) and adding also vector of the word itself (the one computed for regular GloVe; BF + TS + word). Similar technique to the second one was used in \cite{botha2014compositional}. Results are presented in Table \ref{results_analogies}.
 
-\begin{table}
+\begin{table}[h!]
 \centering
 \begin{tabular}{ | c | c | c | c | c | }
 \hline
@@ -196,58 +228,72 @@ BF+TS & 100 & 22.10 & \underline{41.46} & 31.59 \\
 BF+TS+word & 100 & 31.57 & 37.77 & 34.59 \\ \hline
 GloVe & 200 & \underline{56.96} & 28.43 & 43.09 \\
 BF+TS & 200 & 21.69 & 44.21 & 32.64 \\
-BF+TS+word & 200 & 42.83 & \underline{46.24} & \underline{44.49} \\ \hline
-GloVe & 300 & ? & ? & ? \\
-BF+TS & 300 & ? & ? & ? \\
-BF+TS+word & 300 & ? & ? & ? \\
+BF+TS+word & 200 & 42.83 & \underline{46.24} & \textbf{44.49} \\ \hline
+GloVe & 300 & \textbf{57.64} & 28.64 & 43.54 \\
+BF+TS & 300 & 20.15 & 43.46 & 31.49 \\
+BF+TS+word & 300 & 40.97 & \textbf{48.01} & \underline{44.39} \\
 \hline
 \end{tabular}
 \caption{Accuracy for word analogy test}
 \label{results_analogies}
 \end{table}
 
-These results show that when splitting word into it's base and grammatical form model tends to loose information about semantics of the word for it's syntactic. To avoid it I have tested assigning different weights to base form, tagset and word vectors when summing these vectors. Results are presented in Table \ref{results_weights}
+These results show that when splitting word into its base and grammatical form model tends to loose information about semantics of the word for its syntactic. Possible reason for that is lower freedom of placing vectors for the extended model than in the regular one. Both base forms vectors and tagsets vectors are shared by many various words what makes it much harder for the model to place word vector in most convenient location. Grammatical properties represented by tagsets are always strictly defined and base forms can be ambiguous what might make tagsets vectors ,,dominate" base forms vectors. For this reason I have tested assigning different weights to base form, tagset and word vectors when summing these vectors. Results for vectors of dimensionality 300 are presented in Table \ref{results_weights}. For comparison I have also included results for regular GloVe in the first row.
 
-\begin{table}
+\begin{table}[h!]
 \centering
 \begin{tabular}{ | c | c | c | c | c | c | }
 \hline
 BF weight & TS weight & word weight & Sem. [\%] & Syn. [\%] & Tot. [\%] \\ \hline
-? & ? & ? & ? & ? & ? \\
+%0 & 0 & 1 & \textbf{57.64} & 28.64 & 43.54 \\ \hline
+\multicolumn{3}{| c |}{Regular GloVe} & \textbf{57.64} & 28.64 & 43.54 \\ \hline
+0.6 & 0.4 & 0 & 14.53 & 59.27 & 36.29 \\
+0.7 & 0.3 & 0 & 11.55 & 55.31 & 32.83 \\
+0.8 & 0.2 & 0 & 9.42 & 51.18 & 29.73 \\ \hline
+0.4 & 0.3 & 0.3 & 39.22 & 57.51 & 48.11 \\
+0.3 & 0.3 & 0.4 & 51.87 & 50.53 & \textbf{51.22} \\
+0.4 & 0.2 & 0.4 & 46.68 & 49.35 & 47.98 \\
+0.4 & 0.4 & 0.2 & 30.60 & \textbf{61.57} & 45.66 \\
 \hline
 \end{tabular}
 \caption{Weighted vector sums accuracy for dimensionality 300}
 \label{results_weights}
 \end{table}
 
+My model outperforms regular GloVe in syntactic test for any weights. Even though regular GloVe is still better for semantic test, my model receives almost equal score for some weights. What is also worth noticing is the fact that for weights $0.3$, $0.3$, $0.4$ my model get best total result out of all combinations I have tested and also very good scores for both semantic and syntactic parts of the test. That gives us a model that balances between semantic and syntactic performance well.
+
 
 \subsection{Wordnet}
-For this test I have used polish wordnet - \textit{Słowosieć}. \textbf{(tu wypadało by dać jakąś referencję, ale nie wiem, czy umieścić słowosieć w bibliografii i jeśli tak, to jak)} Wordnet is a semantic dictionary reflecting lexical system of polish language. Entries of wordnet are connected by relations creating net. For example \textit{car} is a type of \textit{vehicle}, consists of \textit{wheels}, \textit{engine} and others and it's synonyms include \textit{automobile} and \textit{truck}. \textit{Słowosieć} has been created together by computer scientists and linguists.
+For this test I have used polish wordnet - \textit{Słowosieć} \citep{wordnet}. Wordnet is a semantic dictionary reflecting lexical system of polish language. Entries of wordnet are connected by relations creating net. For example \textit{car} is a type of \textit{vehicle}, consists of \textit{wheels}, \textit{engine} and others and its synonyms include \textit{automobile} and \textit{truck}. \textit{Słowosieć} has been created together by computer scientists and linguists.
 
 For my tests I have used shortest path distance in wordnet graph as word similarity measure. I have defined test set, consisting of 72 popular words an 64 rare words. For each of them I have found 5-20 closest word vectors. Then I have computed average distance of their base forms (wordnet contains only base forms of words) in wordnet graph from starting word.
 
-Again, I have tested regular GloVe vectors, sums of base and grammatical forms and sums of all three. Results are presented in Table \ref{results_wordnet}. I have tested it for closes 10 words.
+Like in word analogy test, I have tested regular GloVe vectors, sums of base and grammatical forms and sums of all three. Since wordnet test examines only semantic features of word vectors I have also tested it for base form vectors (for each word I have assigned vector of its base form as its vector). Results are presented in Table \ref{results_wordnet}. I have tested it for closes 10 words.
 
-\begin{table}
+\begin{table}[h!]
 \centering
 \begin{tabular}{ | c | c | c | c | c | c | }
 \hline
-Model & Dim. & Closest words num. & Popular words & Rare words & Total \\ \hline
-GloVe & 50 & 10 & 2.478 & 1.732 & 2.162 \\
-BF+TS & 50 & 10 & 3.011 & 2.521 & 2.748 \\
-BF+TS+word & 50 & 10 & 2.907 & 2.512 & 2.719 \\ \hline
-GloVe & 100 & 10 & 2.612 & 1.824 & 2.272 \\
-BF+TS & 100 & 10 & 2.904 & 2.476 & 2.674 \\
-BF+TS+word & 100 & 10 & 2.907 & 2.215 & 2.563 \\ \hline
-GloVe & 200 & 10 & ? & ? & ? \\
-BF+TS & 200 & 10 & ? & ? & ? \\
-BF+TS+word & 200 & 10 & ? & ? & ? \\ \hline
-GloVe & 300 & 10 & ? & ? & ? \\
-BF+TS & 300 & 10 & ? & ? & ? \\
-BF+TS+word & 300 & 10 & ? & ? & ? \\
+Model & Dim. & Popular words & Rare words & Total \\ \hline
+GloVe & 50 & 2.478 & 1.732 & 2.162 \\
+BF+TS & 50 & 3.011 & 2.521 & 2.748 \\
+BF+TS+word & 50 & 2.907 & 2.512 & 2.719 \\
+BF & 50 & 0.113 & 0.695 & 0.420 \\ \hline
+GloVe & 100 & 2.612 & 1.824 & 2.272 \\
+BF+TS & 100 & 2.904 & 2.476 & 2.674 \\
+BF+TS+word & 100 & 2.907 & 2.215 & 2.563 \\
+BF & 100 & 0.593 & 0.605 & 0.599 \\ \hline
+GloVe & 200 & 2.559 & 1.471 & 2.088 \\
+BF+TS & 200 & 2.730 & 2.390 & 2.550 \\
+BF+TS+word & 200 & 2.696 & 2.453 & 2.583 \\
+BF & 200 & 0.434 & 0.546 & 0.491 \\ \hline
+GloVe & 300 & ? & ? & ? \\
+BF+TS & 300 & ? & ? & ? \\
+BF+TS+word & 300 & ? & ? & ? \\
+BF & 300 & ? & ? & ? \\
 \hline
 \end{tabular}
-\caption{Accuracy for word analogy test}
+\caption{Accuracy for wordnet test for 10 closest words}
 \label{results_wordnet}
 \end{table}
 
@@ -257,20 +303,24 @@ BF+TS+word & 300 & 10 & ? & ? & ? \\
 \chapter{Conclusion}
 In my work I have presented, implemented and tested method to enhance word vectors performance. Feeding model with additional information about base and grammatical forms of words allows it to extract semantic and syntactic information better. It also allows model to use corpus better -- occurrences of rare words in different forms are connected and we are able to gather more information about them.
 
-Several improvements can still be tested. One of them can be syntactic tagging of corpus. \textbf{(chodzi o inteligentniejsze znajdowanie form podstawowych i bazowych -- nie wiem, jak to się ładnie nazywa)} In my work for each word I have chosen it's base and grammatical form not regarding it's context. If it's grammatical form was ambiguous a tagset was created.
+Several improvements can still be tested. One of them can be syntactic tagging of corpus. \textbf{(chodzi o inteligentniejsze znajdowanie form podstawowych i bazowych -- nie wiem, jak to się ładnie nazywa)} In my work for each word I have chosen its base and grammatical form not regarding its context. If its grammatical form was ambiguous a tagset was created.
 
-Testing another models, like Skip-gram and CBOW \cite{word2vec}, might also help to investigate capabilities of splitting word vectors. Although Word2Vec and GloVe models are somehow similar, the first one is more complex what might give the opportunity to capture language structure better.
+Testing another models, like Skip-gram and CBOW \cite{mikolov2013efficient}, might also help to investigate capabilities of splitting word vectors. Although Word2Vec and GloVe models are somehow similar, the first one is more complex what might give the opportunity to capture language structure better.
 
 
 %%%%% BIBLIOGRAFIA
 
-\begin{thebibliography}{1}
-\bibitem{glove} Jeffrey Pennington, Socher Richard, Christopher D. Manning. GloVe: Global vectors for word representation. \textit{Proceedings of the Empiricial Methods in Natural Language Processing (EMNLP 2014)} 12, 2014.
-\bibitem{word2vec} Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean. Efficient Estimation of Word Representations in Vector Space. In \textit{ICLR Workshops Papers}, 2013.
-\bibitem{word2vec_2} Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg Corrado, Jeffrey Dean. Distributed Representations of Words and Phrases and their Compositionality. In \textit{Advances on Neural Information Processing Systems}, 2013.
-\bibitem{nnlm} Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin. A neural probabilistic language model. \textit{Journal of Machine Learning Research}, 3:1137-1155, 2003.
-\bibitem{degrees_of_similarity} Tomas Mikolov, Wen-tau Yih, Geoffrey Zweig. Linguistic Regularities in Continuous Space Word Representations. \textit{NAACL HLT}, 2013.
-\bibitem{ox_morphology_vectors} Jan A. Botha, Phil Blunsom. Compositional Morphology for Word Representations and Language Modelling. \textit{JMLR: W\&CP}, volume 32, 2014.
-\end{thebibliography}
+%\begin{thebibliography}{1}
+%\bibitem{glove} Jeffrey Pennington, Socher Richard, Christopher D. Manning. GloVe: Global vectors for word representation. \textit{Proceedings of the Empiricial Methods in Natural Language Processing (EMNLP 2014)} 12, 2014.
+%\bibitem{word2vec} Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean. Efficient Estimation of Word Representations in Vector Space. In \textit{ICLR Workshops Papers}, 2013.
+%\bibitem{word2vec_2} Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg Corrado, Jeffrey Dean. Distributed Representations of Words and Phrases and their Compositionality. In \textit{Advances on Neural Information Processing Systems}, 2013.
+%\bibitem{nnlm} Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin. A neural probabilistic language model. \textit{Journal of Machine Learning Research}, 3:1137-1155, 2003.
+%\bibitem{degrees_of_similarity} Tomas Mikolov, Wen-tau Yih, Geoffrey Zweig. Linguistic Regularities in Continuous Space Word Representations. \textit{NAACL HLT}, 2013.
+%\bibitem{ox_morphology_vectors} Jan A. Botha, Phil Blunsom. Compositional Morphology for Word Representations and Language Modelling. \textit{JMLR: W\&CP}, volume 32, 2014.
+%\end{thebibliography}
+
+\bibliographystyle{unsrtnat}
+
+\bibliography{grzegorz_jurdzinski_lic}
 
 \end{document}

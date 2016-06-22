@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99d (TeX Live 2013/Debian)
+Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+The top-level auxiliary file: grzegorz_jurdzinski_lic.aux
+The style file: unsrtnat.bst
+Database file #1: grzegorz_jurdzinski_lic.bib
+Warning--entry type for "wordnet" isn't style-file defined
+--line 134 of file grzegorz_jurdzinski_lic.bib
+You've used 15 entries,
+            2481 wiz_defined-function locations,
+            643 strings with 7221 characters,
+and the built_in function-call counts, 6753 in all, are:
+= -- 576
+> -- 335
+< -- 12
++ -- 130
+- -- 98
+* -- 503
+:= -- 1007
+add.period$ -- 45
+call.type$ -- 15
+change.case$ -- 29
+chr.to.int$ -- 13
+cite$ -- 15
+duplicate$ -- 360
+empty$ -- 616
+format.name$ -- 115
+if$ -- 1487
+int.to.chr$ -- 3
+int.to.str$ -- 16
+missing$ -- 14
+newline$ -- 82
+num.names$ -- 45
+pop$ -- 146
+preamble$ -- 1
+purify$ -- 15
+quote$ -- 0
+skip$ -- 246
+stack$ -- 0
+substring$ -- 351
+swap$ -- 109
+text.length$ -- 9
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 102
+warning$ -- 0
+while$ -- 58
+width$ -- 0
+write$ -- 200
+(There was 1 warning)
