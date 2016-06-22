@@ -104,24 +104,12 @@ where $x_{\max}$ and $\alpha$ are left as free parameters. They have discovered 
 
 Cost function \ref{cost_function} is minimized using AdaGrad algorithm \citep{duchi2011adagrad} -- variation of regular Gradient Descent. At each step a pair of words $i$ and $j$ is being chosen and their element of sum from cost function is being computed. Every parameter (vectors and biases) is being than updated using gradients. A full iteration of algorithm goes over all pairs of words. Program is beaing run for fixed number of iterations.
 
-Resulting vectors create many clusters -- words with similar meaning or grammatical form are grouped together. Unfortunately often syntactics of words is not represented by these clusters so words considering similar subject but with completely different grammatical form are close. Figure \ref{clusters_examples} shows some examples of clusters.
+Resulting vectors create many clusters -- words with similar meaning or grammatical form are grouped together. Unfortunately often syntactics of words is not represented by these clusters so words considering similar subject but with completely different grammatical form are close. Figure \ref{clusters_examples} shows example of such cluster.
 
-%\begin{figure}
-%\begin{subfigure}{.5\textwidth}
-%  \centering
-%  \includegraphics[width=.95\linewidth]{vectors_300_regular_glove_chmura_pilka}
-%\end{subfigure}%
-%\begin{subfigure}{.5\textwidth}
-%  \centering
-%  \includegraphics[width=.95\linewidth]{vectors_300_regular_glove_chmura_imiona}
-%\end{subfigure}
-%\caption{Examples of words clusters projected by b-tsne projection \textbf{na razie wygląda tragicznie -- trzeba będzie zrobić lepsze rysunki}}
-%\label{clusters_examples}
-%\end{figure}
 \begin{figure}
 	\centering
-	\includegraphics[width=1.0\linewidth]{vectors_300_regular_glove_chmura_pilka}
-	\caption{Example of words cluster projected by b-tsne projection. Words are clustered by their subject but grammatical forms are mixed.}
+	\includegraphics[width=1.0\linewidth]{vectors_300_regular_glove_wojsko}
+	\caption{Example of words cluster projected into 2 dimensions by t-SNE \citep{maaten2008visualizing} \textbf{używałem implementacji stąd: https://github.com/lvdmaaten/bhtsne, jakoś o tym wspomnieć?}. Words are clustered by their subject but the grammatical forms are mixed.}
 	\label{clusters_examples}
 \end{figure}
 
@@ -165,7 +153,21 @@ Let $J_{ij}^{(2)}$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}
 
 I have set $x_{\max} = 100$ and $\alpha = 3/4$ since these were the values that gave best results for GloVe.
 
-\textbf{Gdzieś można będzie potem wrzucić wykresy z wektorami}
+By separating vectors responsible for meaning and grammar of words the model can easily group one type of vectors by semantics of words and second one by syntactics. Figures \ref{cluster_bf_months} and \ref{cluster_ts} show examples of clusters for base form vectors and tagset vectors.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1.0\linewidth]{vectors_300_bf_miesiace}
+	\caption{Example of t-SNE projection \citep{maaten2008visualizing} of cluster of words placed by only their base form vectors. All the words are months names but their forms are mixed.}
+	\label{cluster_bf_months}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1.0\linewidth]{vectors_300_ts_dopelniacz_m}
+	\caption{Example of t-SNE projection \citep{maaten2008visualizing} of cluster of masculine grammatical gender nouns in genitive case. Words were assigned vectors if their tagsets. They all have the same grammatical form but their meanings are different.}
+	\label{cluster_ts}
+\end{figure}
 
 \chapter{Experiments}
 
@@ -268,17 +270,13 @@ For this test I have used polish wordnet - \textit{Słowosieć} \citep{wordnet}.
 
 For my tests I have used shortest path distance in wordnet graph as word similarity measure. I have defined test set, consisting of 72 popular words an 64 rare words. For each of them I have found 5-20 closest word vectors. Then I have computed average distance of their base forms (wordnet contains only base forms of words) in wordnet graph from starting word.
 
-Like in word analogy test, I have tested regular GloVe vectors, sums of base and grammatical forms and sums of all three. Since wordnet test examines only semantic features of word vectors I have also tested it for base form vectors (for each word I have assigned vector of its base form as its vector). Results are presented in Table \ref{results_wordnet}. I have tested it for closes 10 words.
+Like in word analogy test, I have tested regular GloVe vectors, sums of base and grammatical forms and sums of all three. Since wordnet test examines only semantic features of word vectors I have also tested it for base form vectors (for each word I have assigned vector of its base form as its vector). Results are presented in Table \ref{results_wordnet}. I have tested it for 10 closest words.
 
 \begin{table}[h!]
 \centering
 \begin{tabular}{ | c | c | c | c | c | c | }
 \hline
 Model & Dim. & Popular words & Rare words & Total \\ \hline
-GloVe & 50 & 2.478 & 1.732 & 2.162 \\
-BF+TS & 50 & 3.011 & 2.521 & 2.748 \\
-BF+TS+word & 50 & 2.907 & 2.512 & 2.719 \\
-BF & 50 & 0.113 & 0.695 & 0.420 \\ \hline
 GloVe & 100 & 2.612 & 1.824 & 2.272 \\
 BF+TS & 100 & 2.904 & 2.476 & 2.674 \\
 BF+TS+word & 100 & 2.907 & 2.215 & 2.563 \\
@@ -286,18 +284,18 @@ BF & 100 & 0.593 & 0.605 & 0.599 \\ \hline
 GloVe & 200 & 2.559 & 1.471 & 2.088 \\
 BF+TS & 200 & 2.730 & 2.390 & 2.550 \\
 BF+TS+word & 200 & 2.696 & 2.453 & 2.583 \\
-BF & 200 & 0.434 & 0.546 & 0.491 \\ \hline
-GloVe & 300 & ? & ? & ? \\
-BF+TS & 300 & ? & ? & ? \\
-BF+TS+word & 300 & ? & ? & ? \\
-BF & 300 & ? & ? & ? \\
+BF & 200 & 0.434 & \textbf{0.546} & \textbf{0.491} \\ \hline
+GloVe & 300 & 2.541 & 1.686 & 2.175 \\
+BF+TS & 300 & 2.701 & 2.273 & 2.473 \\
+BF+TS+word & 300 & 2.797 & 2.416 & 2.617 \\
+BF & 300 & \textbf{0.396} & 0.595 & 0.498 \\
 \hline
 \end{tabular}
 \caption{Accuracy for wordnet test for 10 closest words}
 \label{results_wordnet}
 \end{table}
 
-\textbf{(można potem jeszcze potestować z wagami przechylonymi w stronę BF, bo ten test stawia zdecydowanie bardziej na semantykę)}
+As it was expected, best results are scored for base form vectors -- this test examines only semantics of words so tagset vectors only ,,disturb". Model I have implemented has advantage of gaining information about the meaning of word regardless its grammatical form so no matter in what case word occurs, it contributes to learning the meaning of all of its forms.
 
 
 \chapter{Conclusion}

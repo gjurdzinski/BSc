@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -86,6 +86,12 @@ John Duchi, Elad Hazan, and Yoram Singer.
   optimization.
 \newblock \emph{Journal of Machine Learning Research}, 12\penalty0
   (Jul):\penalty0 2121--2159, 2011.
+
+\bibitem[Maaten and Hinton(2008)]{maaten2008visualizing}
+Laurens van~der Maaten and Geoffrey Hinton.
+\newblock Visualizing data using t-sne.
+\newblock \emph{Journal of Machine Learning Research}, 9\penalty0
+  (Nov):\penalty0 2579--2605, 2008.
 
 \bibitem[Miłkowski(2016)]{milkowski2016polimorfologik}
 Marcin Miłkowski.

@@ -5,45 +5,45 @@ The style file: unsrtnat.bst
 Database file #1: grzegorz_jurdzinski_lic.bib
 Warning--entry type for "wordnet" isn't style-file defined
 --line 134 of file grzegorz_jurdzinski_lic.bib
-You've used 15 entries,
+You've used 16 entries,
             2481 wiz_defined-function locations,
-            643 strings with 7221 characters,
-and the built_in function-call counts, 6753 in all, are:
-= -- 576
-> -- 335
-< -- 12
-+ -- 130
-- -- 98
-* -- 503
-:= -- 1007
-add.period$ -- 45
-call.type$ -- 15
-change.case$ -- 29
-chr.to.int$ -- 13
-cite$ -- 15
-duplicate$ -- 360
-empty$ -- 616
-format.name$ -- 115
-if$ -- 1487
+            649 strings with 7328 characters,
+and the built_in function-call counts, 7163 in all, are:
+= -- 615
+> -- 350
+< -- 13
++ -- 136
+- -- 102
+* -- 536
+:= -- 1068
+add.period$ -- 48
+call.type$ -- 16
+change.case$ -- 31
+chr.to.int$ -- 14
+cite$ -- 16
+duplicate$ -- 379
+empty$ -- 656
+format.name$ -- 122
+if$ -- 1575
 int.to.chr$ -- 3
-int.to.str$ -- 16
-missing$ -- 14
-newline$ -- 82
-num.names$ -- 45
-pop$ -- 146
+int.to.str$ -- 17
+missing$ -- 15
+newline$ -- 87
+num.names$ -- 48
+pop$ -- 153
 preamble$ -- 1
-purify$ -- 15
+purify$ -- 16
 quote$ -- 0
-skip$ -- 246
+skip$ -- 258
 stack$ -- 0
-substring$ -- 351
-swap$ -- 109
+substring$ -- 384
+swap$ -- 111
 text.length$ -- 9
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 102
+type$ -- 109
 warning$ -- 0
-while$ -- 58
+while$ -- 62
 width$ -- 0
-write$ -- 200
+write$ -- 213
 (There was 1 warning)
