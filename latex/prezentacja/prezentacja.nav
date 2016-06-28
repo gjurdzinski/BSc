@@ -3,47 +3,54 @@
 \headcommand {\beamer@framepages {1}{1}}
 \headcommand {\slideentry {0}{0}{2}{2/2}{}{0}}
 \headcommand {\beamer@framepages {2}{2}}
-\headcommand {\sectionentry {1}{Model}{3}{Model}{0}}
+\headcommand {\sectionentry {1}{Wst\IeC {\k e}p}{3}{Wst\IeC {\k e}p}{0}}
 \headcommand {\beamer@sectionpages {1}{2}}
 \headcommand {\beamer@subsectionpages {1}{2}}
-\headcommand {\beamer@subsectionentry {0}{1}{1}{3}{Model GloVe}}\headcommand {\beamer@subsectionpages {3}{2}}
-\headcommand {\slideentry {1}{1}{1}{3/7}{Model GloVe}{0}}
-\headcommand {\beamer@framepages {3}{7}}
-\headcommand {\slideentry {1}{1}{2}{8/8}{Model GloVe}{0}}
-\headcommand {\beamer@framepages {8}{8}}
-\headcommand {\beamer@subsectionentry {0}{1}{2}{9}{Moje zmiany}}\headcommand {\beamer@subsectionpages {3}{8}}
-\headcommand {\slideentry {1}{2}{1}{9/11}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {9}{11}}
-\headcommand {\slideentry {1}{2}{2}{12/14}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {12}{14}}
-\headcommand {\slideentry {1}{2}{3}{15/17}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {15}{17}}
-\headcommand {\slideentry {1}{2}{4}{18/21}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {18}{21}}
-\headcommand {\slideentry {1}{2}{5}{22/22}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {22}{22}}
-\headcommand {\slideentry {1}{2}{6}{23/23}{Moje zmiany}{0}}
-\headcommand {\beamer@framepages {23}{23}}
-\headcommand {\sectionentry {2}{Testy}{24}{Testy}{0}}
-\headcommand {\beamer@sectionpages {3}{23}}
-\headcommand {\beamer@subsectionpages {9}{23}}
-\headcommand {\slideentry {2}{0}{7}{24/26}{}{0}}
-\headcommand {\beamer@framepages {24}{26}}
-\headcommand {\beamer@subsectionentry {0}{2}{1}{27}{Analogie s\IeC {\l }\IeC {\'o}w}}\headcommand {\beamer@subsectionpages {24}{26}}
-\headcommand {\slideentry {2}{1}{1}{27/30}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
-\headcommand {\beamer@framepages {27}{30}}
-\headcommand {\slideentry {2}{1}{2}{31/31}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
-\headcommand {\beamer@framepages {31}{31}}
-\headcommand {\slideentry {2}{1}{3}{32/32}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
-\headcommand {\beamer@framepages {32}{32}}
-\headcommand {\slideentry {2}{1}{4}{33/35}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
-\headcommand {\beamer@framepages {33}{35}}
-\headcommand {\slideentry {2}{1}{5}{36/36}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\slideentry {1}{0}{3}{3/6}{}{0}}
+\headcommand {\beamer@framepages {3}{6}}
+\headcommand {\sectionentry {2}{Model}{7}{Model}{0}}
+\headcommand {\beamer@sectionpages {3}{6}}
+\headcommand {\beamer@subsectionpages {3}{6}}
+\headcommand {\beamer@subsectionentry {0}{2}{1}{7}{Model GloVe}}\headcommand {\beamer@subsectionpages {7}{6}}
+\headcommand {\slideentry {2}{1}{1}{7/11}{Model GloVe}{0}}
+\headcommand {\beamer@framepages {7}{11}}
+\headcommand {\slideentry {2}{1}{2}{12/12}{Model GloVe}{0}}
+\headcommand {\beamer@framepages {12}{12}}
+\headcommand {\beamer@subsectionentry {0}{2}{2}{13}{Moje zmiany}}\headcommand {\beamer@subsectionpages {7}{12}}
+\headcommand {\slideentry {2}{2}{1}{13/15}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {13}{15}}
+\headcommand {\slideentry {2}{2}{2}{16/18}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {16}{18}}
+\headcommand {\slideentry {2}{2}{3}{19/21}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {19}{21}}
+\headcommand {\slideentry {2}{2}{4}{22/25}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {22}{25}}
+\headcommand {\slideentry {2}{2}{5}{26/26}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {26}{26}}
+\headcommand {\slideentry {2}{2}{6}{27/27}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {27}{27}}
+\headcommand {\slideentry {2}{2}{7}{28/28}{Moje zmiany}{0}}
+\headcommand {\beamer@framepages {28}{28}}
+\headcommand {\sectionentry {3}{Testy}{29}{Testy}{0}}
+\headcommand {\beamer@sectionpages {7}{28}}
+\headcommand {\beamer@subsectionpages {13}{28}}
+\headcommand {\slideentry {3}{0}{8}{29/31}{}{0}}
+\headcommand {\beamer@framepages {29}{31}}
+\headcommand {\beamer@subsectionentry {0}{3}{1}{32}{Analogie s\IeC {\l }\IeC {\'o}w}}\headcommand {\beamer@subsectionpages {29}{31}}
+\headcommand {\slideentry {3}{1}{1}{32/35}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\beamer@framepages {32}{35}}
+\headcommand {\slideentry {3}{1}{2}{36/36}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
 \headcommand {\beamer@framepages {36}{36}}
-\headcommand {\slideentry {2}{1}{6}{37/39}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
-\headcommand {\beamer@framepages {37}{39}}
-\headcommand {\beamer@partpages {1}{39}}
-\headcommand {\beamer@subsectionpages {40}{39}}
-\headcommand {\beamer@sectionpages {24}{39}}
-\headcommand {\beamer@documentpages {39}}
-\headcommand {\def \inserttotalframenumber {16}}
+\headcommand {\slideentry {3}{1}{3}{37/37}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\beamer@framepages {37}{37}}
+\headcommand {\slideentry {3}{1}{4}{38/40}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\beamer@framepages {38}{40}}
+\headcommand {\slideentry {3}{1}{5}{41/41}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\beamer@framepages {41}{41}}
+\headcommand {\slideentry {3}{1}{6}{42/44}{Analogie s\IeC {\l }\IeC {\'o}w}{0}}
+\headcommand {\beamer@framepages {42}{44}}
+\headcommand {\beamer@partpages {1}{44}}
+\headcommand {\beamer@subsectionpages {45}{44}}
+\headcommand {\beamer@sectionpages {29}{44}}
+\headcommand {\beamer@documentpages {44}}
+\headcommand {\def \inserttotalframenumber {18}}

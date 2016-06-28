@@ -109,7 +109,7 @@ Resulting vectors create many clusters -- words with similar meaning or grammati
 
 \begin{figure}
 	\centering
-	\includegraphics[width=1.0\linewidth]{vectors_300_regular_glove_wojsko}
+	\includegraphics[width=1.0\linewidth]{vectors_glove_miesiace}
 	\caption{Example of GloVe words cluster projected into 2 dimensions by t-SNE \citep{maaten2008visualizing} \textbf{używałem implementacji stąd: https://github.com/lvdmaaten/bhtsne, jakoś o tym wspomnieć?}. Words are clustered by their subject but the grammatical forms are mixed.}
 	\label{clusters_examples}
 \end{figure}
@@ -158,15 +158,22 @@ By separating vectors responsible for meaning and grammar of words the model can
 
 \begin{figure}
 	\centering
-	\includegraphics[width=1.0\linewidth]{vectors_300_bf_miesiace}
-	\caption{Example of t-SNE projection \citep{maaten2008visualizing} of cluster of words placed by only their base form vectors. All the words are months names but their forms are mixed.}
+	\includegraphics[width=1.0\linewidth]{vectors_words_miesiace}
+	\caption{T-SNE projection \citep{maaten2008visualizing} of cluster of word vectors. Word vectors were chosen as sum of vectors of their base form and tagset. Similarly to regular GloVe, their grammatical forms are mixed but their meanings are connected.}
+	\label{cluster_bf_ts}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1.0\linewidth]{vectors_bf_miesiace}
+	\caption{T-SNE projection \citep{maaten2008visualizing} of cluster of words placed by only their base form vectors. All the words are months names but their forms are mixed.}
 	\label{cluster_bf_months}
 \end{figure}
 
 \begin{figure}
 	\centering
-	\includegraphics[width=1.0\linewidth]{vectors_300_ts_dopelniacz_m}
-	\caption{Example of t-SNE projection \citep{maaten2008visualizing} of cluster of masculine grammatical gender nouns in genitive case. Words were assigned vectors if their tagsets. They all have the same grammatical form but their meanings are different.}
+	\includegraphics[width=1.0\linewidth]{vectors_ts}
+	\caption{T-SNE projection \citep{maaten2008visualizing} of cluster of masculine grammatical gender nouns in genitive case. Words were assigned vectors if their tagsets. They all have the same grammatical form but their meanings are different.}
 	\label{cluster_ts}
 \end{figure}
 
@@ -305,6 +312,9 @@ In my work I have presented, implemented and tested method to enhance word vecto
 Several improvements can still be tested. One of them can be syntactic tagging of corpus. \textbf{(chodzi o inteligentniejsze znajdowanie form podstawowych i bazowych -- nie wiem, jak to się ładnie nazywa)} In my work for each word I have chosen its base and grammatical form not regarding its context. If its grammatical form was ambiguous a tagset was created.
 
 Testing another models, like Skip-gram and CBOW \citep{mikolov2013efficient}, might also help to investigate capabilities of splitting word vectors. Although Word2Vec and GloVe models are somehow similar, the first one is more complex what might give the opportunity to capture language structure better.
+
+\chapter{Acknowledgements}
+I would like to thank 
 
 
 %%%%% BIBLIOGRAFIA

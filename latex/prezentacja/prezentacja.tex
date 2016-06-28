@@ -33,6 +33,26 @@ Instytut Informatyki}
 \tableofcontents
 \end{frame} 
 
+\section{Wstęp}
+\begin{frame}\frametitle{Czym są zanurzenia słów}
+\begin{itemize}
+	\item<1-> Każdemu słowu przypisujemy wektor w przestrzeni $D$-wymiarowej
+	\item<2-> Przykłady: NNLM, Word2Vec, GloVe
+	\item<3-> Najbliższe słowa -- podobne znaczenie, np. w Word2Vec najbliższe słowa słowu \textit{,,france"} to:\\
+\begin{center}
+\begin{tabular}{c | c}
+Słowo & Odległość (cosine distance) \\ \hline
+spain & 0.678515 \\
+belgium & 0.665923 \\
+netherlands & 0.652428 \\
+italy & 0.633130 \\
+switzerland & 0.622323
+\end{tabular}
+\end{center}
+	\item<4-> Inne ciekawe własności, np. nabliższym słowem do wektora \textit{vec(,,paris") - vec(,,france") + vec(,,italy")} jest \textit{,,rome"}
+\end{itemize}
+\end{frame}
+
 \section{Model}
 
 \subsection{Model GloVe}
@@ -61,7 +81,7 @@ Instytut Informatyki}
 
 \begin{frame}\frametitle{Przykładowe wektory}
 \begin{figure}
-\includegraphics[scale=0.2]{vectors_300_regular_glove_wojsko.png}
+\includegraphics[width=1.0\textwidth]{vectors_glove_miesiace.png}
 \end{figure}
 \end{frame}
 
@@ -107,15 +127,21 @@ Instytut Informatyki}
 \end{itemize}
 \end{frame}
 
+\begin{frame}\frametitle{Sumy wektorów}
+\begin{figure}
+\includegraphics[width=1.0\textwidth]{vectors_words_miesiace.png}
+\end{figure}
+\end{frame}
+
 \begin{frame}\frametitle{Wektory form bazowych}
 \begin{figure}
-\includegraphics[scale=0.2]{vectors_300_bf_miesiace.png}
+\includegraphics[width=1.0\textwidth]{vectors_bf_miesiace.png}
 \end{figure}
 \end{frame}
 
 \begin{frame}\frametitle{Wektory tagsetów}
 \begin{figure}
-\includegraphics[scale=0.2]{vectors_300_ts_dopelniacz_m.png}
+\includegraphics[width=1.0\textwidth]{vectors_ts.png}
 \end{figure}
 \end{frame}
 
@@ -218,5 +244,8 @@ Waga BF & Waga TS & Waga GloVe & Sem. [\%] & Syn. [\%] & Razem [\%] \\ \hline
 \end{frame}
 
 \subsection{Słowosieć}
+\begin{frame}\frametitle{Czym jest słowosieć}
+
+\end{frame}
 
 \end{document}
