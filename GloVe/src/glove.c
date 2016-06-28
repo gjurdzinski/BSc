@@ -1,3 +1,8 @@
+// Grzegorz Jurdziński, II UWr 2016
+// Implementacja modelu GloVe rozszerzona o osobne wektory dla forma bazowych
+// i tagsetów.
+// Poniżej oryginalny wstęp, zamieszczony przez autorów GloVe
+
 //  GloVe: Global Vectors for Word Representation
 //
 //  Copyright (c) 2014 The Board of Trustees of
@@ -32,8 +37,6 @@
 
 #define _FILE_OFFSET_BITS 64
 #define MAX_STRING_LENGTH 1000
-
-// #define GJu 1
 
 typedef double real;
 
@@ -188,7 +191,6 @@ void *glove_thread(void *vid) {
         cost[id] += 0.5 * fdiff * diff; // weighted squared error
 
         /* Adaptive gradient updates */
-        // <GJ> as far as I understand eta is learning rate
         fdiff *= eta; // for ease in calculating gradient
         real W_updates1_sum = 0;
         real W_updates2_sum = 0;
@@ -213,9 +215,6 @@ void *glove_thread(void *vid) {
             continue;
         }
 
-        // diff is just (<fomula from paper that should be squared>),
-        // without ^2, that's why we have fdiff * diff
-        // (I don't exactly know what 0.5 is for)
         cost2[id] += 0.5 * fdiff2 * diff2;
 
         fdiff2 *= eta;
@@ -694,10 +693,8 @@ int train_glove() {
         time(&rawtime);
         info = localtime(&rawtime);
         strftime(time_buffer,80,"%x - %I:%M.%S%p", info);
-        // fprintf(stderr, "%s, iter: %03d, cost: %lf\n", time_buffer,  b+1, total_cost/num_lines);
 		// <GJu>
         fprintf(stderr, "%s, iter: %03d, cost: %lf, cost2: %lf\n", time_buffer,  b+1, total_cost/num_lines, total_cost2/num_lines);
-        //fprintf(stderr, "%s, iter: %03d, cost2: %lf\n", time_buffer,  b+1, total_cost2/num_lines);
 		// </GJu>
 
         if (checkpoint_every > 0 && (b + 1) % checkpoint_every == 0) {
@@ -786,7 +783,6 @@ int main(int argc, char **argv) {
         printf("\t-checkpoint-every <int>\n");
         printf("\t\tCheckpoint a  model every <int> iterations; default 0 (off)\n");
         printf("\nExample usage:\n");
-        //printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -save-file vectors -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
         printf("./glove -input-file cooccurrence.shuf.bin -vocab-file vocab.txt -base-forms-file base_forms.txt -tagsets-file tagsets.txt -connect-file connect.txt -save-file vectors -save-bf-file vectors_bf -save-ts-file vectors_ts -gradsq-file gradsq -verbose 2 -vector-size 100 -threads 16 -alpha 0.75 -x-max 100.0 -eta 0.05 -binary 2 -model 2\n\n");
         result = 0;
     } else {

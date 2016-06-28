@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# Skrypt uruchamia testowanie wektorów na Słowosieci
+# Uruchamianie:
+# python evaluate_vectors.py bhtsne_path word_bf_ts vectors_path results_file
+# vectors_path powinno być ścieżką do folderu zawierającego foldery
+# vectors_n (gdzie n jest liczbą przebiegającą vectors_sizes,
+# zdefiniowane poniżej)
 
 import numpy as np
 from sklearn.decomposition import PCA
@@ -7,10 +13,24 @@ import cPickle as pickle
 import codecs
 
 import sys
+
+if len(sys.argv) == 1:
+	bhtsne_path = '/pio/scratch/1/i265983/bhtsne'
+	word_bf_ts_file = '/pio/scratch/1/i265983/BSc/GloVe/corpus_and_stuff/word_bf_ts.txt'
+	vectors_path = '/pio/scratch/1/i265983/BSc/GloVe/'
+	results_file = 'wordnet_results.txt'
+else:
+	bhtsne_path = sys.argv[1]
+	word_bf_ts_file = sys.argv[2]
+	vectors_path = sys.argv[3]
+	results_file = sys.argv[4]
+
 import os
-sys.path.append(os.path.abspath("/pio/scratch/1/i265983/bhtsne"))
+sys.path.append(os.path.abspath(bhtsne_path))
 import bhtsne
 
+vectors_sizes = [50, 100, 200, 300]
+closest_words_numbers = [5, 10, 15, 20]
 
 # ------------------------------ VECTORS UTILS ------------------------------
 def read_vectors(fname, limit_num=None):
@@ -40,7 +60,7 @@ print 'PREPARING CONNECT'
 word_bf_ts = [[]]
 word_num = {}
 i = 1
-for line in codecs.open('/pio/scratch/1/i265983/BSc/GloVe/corpus_and_stuff/word_bf_ts.txt', 'r', encoding='utf-8'):
+for line in codecs.open(word_bf_ts_file, 'r', encoding='utf-8'):
     spl = line.split(' ')
     word_bf_ts += [ map(lambda s: s.strip(), spl) ]
     word_num[spl[0]] = i
@@ -66,7 +86,6 @@ def avg_dist(word, words_list):
             dist_sum += word_synset.shortest_path_distance(w_synset)
         except:
             pass
-    # print word + ':', num_found, dist_sum
     return (dist_sum, num_found)
 
 words_popular = [u'kot', u'koń', u'pies', u'rycerz', u'dom', u'samochód', u'rower', u'pokój', u'polska', u'rosja',
@@ -103,17 +122,15 @@ def evaluate_vectors(n=10):
 
 # ------------------------------ MAIN PROGRAM ------------------------------
 print 'EVALUATING VECTORS'
-vectors_path = '/pio/scratch/1/i265983/BSc/GloVe/'
-with codecs.open('wordnet_results.txt', 'w', encoding='utf-8') as out:
-	for vectors_size in [50, 100, 200]:
-		#for vectors_type in ['_weighted_4_2_4', '_weighted_4_3_3', '_weighted_3_3_4', '_weighted_5_2_3', '_weighted_5_3_2', '_weighted_bf']:
+with codecs.open(results_file, 'w', encoding='utf-8') as out:
+	for vectors_size in vectors_sizes:
 		for vectors_type in ['_weighted_bf', '_sumall', '_words', '', '_weighted_4_2_4', '_weighted_4_3_3', '_weighted_3_3_4', '_weighted_5_2_3', '_weighted_5_3_2', '_weighted_bf']:
 			print 'LOADING VECTORS FROM: ' + vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt'
 			V = read_vectors(vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt')
 			V2d = np.array(list(bhtsne.bh_tsne(np.asarray(V.values()[:2500]), verbose=False)))
 
 			out.write('RESULTS FOR ' + vectors_path + 'vectors_' + str(vectors_size) + '/vectors' + vectors_type + '.txt\n')
-			for n in [5, 10, 20]:#[5, 10, 15, 20]:
+			for n in closest_words_numbers:
 				print '\tEVALUATING VECTORS FOR n = ' + str(n)
 				out.write('\tTesting ' + str(n) + ' closes words\n')
 				pop_res, rare_res = evaluate_vectors()

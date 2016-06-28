@@ -1,26 +1,28 @@
+# Scripts creates file with weightes sums of vectors
+
 import codecs
 import numpy as np
 import sys
 
-if len(sys.argv) < 5:
-	sys.exit('Usage: ' + sys.argv[0] + ' vectors vectors_bf vectors_ts vectors_sumall')
+if len(sys.argv) < 6:
+	sys.exit('Usage: ' + sys.argv[0] + 'connect vectors vectors_bf vectors_ts vectors_result [weight_bf weight_ts weight_regular_glove]')
 
-v_file    = sys.argv[1]
-v_bf_file = sys.argv[2]
-v_ts_file = sys.argv[3]
-v_sumall_file = sys.argv[4]
+connect_file = sys.argv[1]
+v_file    = sys.argv[2]
+v_bf_file = sys.argv[3]
+v_ts_file = sys.argv[4]
+v_sumall_file = sys.argv[5]
 
-w_bf = float(sys.argv[5])
-w_ts = float(sys.argv[6])
-w_old= float(sys.argv[7])
+w_bf = float(sys.argv[6])
+w_ts = float(sys.argv[7])
+w_old= float(sys.argv[8])
 
 # get connect
 connect = [[]]
-for line in open('/pio/scratch/1/i265983/BSc/GloVe/corpus_and_stuff/connect.txt', 'r'):
+for line in open(connect_file, 'r'):
 	connect += [map(int, line.split(' '))]
 
 print 'connect.txt read'
-print len(connect)
 
 # get vectors
 v_bf = [np.array([])]
@@ -31,7 +33,6 @@ for line in codecs.open(v_ts_file, 'r', encoding='utf-8'):
 	v_ts += [np.array(map(float, line.split(' ')[1:]))]
 
 print 'vectors for bf and ts read'
-print len(v_bf), len(v_ts)
 
 with codecs.open(v_sumall_file, 'w', encoding='utf-8') as out:
 	i = 1
