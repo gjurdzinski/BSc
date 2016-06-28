@@ -3,21 +3,22 @@
 \usepackage[utf8]{inputenc}
 \usepackage{polski}
 \usepackage[polish]{babel}
+\usepackage{amsmath}
 
 \usetheme{Boadilla}
 
-\useoutertheme{split}
-\setbeamertemplate{navigation symbols}{}
+%\useoutertheme{split}
+%\setbeamertemplate{navigation symbols}{}
 
 \beamersetuncovermixins{\opaqueness<1>{25}}{\opaqueness<2->{15}}
 
 \begin{document}
-\title{Zanurzenia słów dla języków o bogatej morfologii}
+\title[Word embeddings]{Zanurzenia słów dla języków o bogatej morfologii}
 \author{Grzegorz Jurdziński}
 \institute[]{Uniwersytet Wrocławski\\
 Wydział Matematyki i Informatyki\\
 Instytut Informatyki}
-\date{\today} 
+\date{30 czerwca 2016} 
 
 {
 \setbeamertemplate{footline}{}
@@ -32,10 +33,190 @@ Instytut Informatyki}
 \tableofcontents
 \end{frame} 
 
-\section{GloVe}
+\section{Model}
 
+\subsection{Model GloVe}
 \begin{frame}\frametitle{GloVe}
-
+\begin{itemize}
+	\item<1-> Macierz wystąpień $X$ - $X_{ij}$ to liczba wystąpień słowa $j$ w kontekście słowa $i$
+	\item<2-> Dla każdego słowa dwa wektory -- word vector i context vector
+	\item<3-> Cel:
+			$$
+			w_i^T \tilde{w}_j + b_i + \tilde{b}_j = \log(X_{ij})
+			$$
+	\item<4-> To daje funkcję kosztu:
+			$$
+			J = \sum_{i,j=1}^V f \left( X_{ij} \right) \left( w_i^T \tilde{w}_k + b_i + \tilde{b}_k - \log X_{ik} \right)^2
+			$$
+	\item<5-> Przykładowa funkcja wagowa $f(x)$:
+			$$
+			f(x) = 
+				\begin{cases}
+				    (x/x_{\max})^\alpha	&	\text{if } x < x_{\max} \\
+			    	1					&	\text{otherwise}
+				\end{cases}
+			$$
+\end{itemize}
 \end{frame}
+
+\begin{frame}\frametitle{Przykładowe wektory}
+\begin{figure}
+\includegraphics[scale=0.2]{vectors_300_regular_glove_wojsko.png}
+\end{figure}
+\end{frame}
+
+\subsection{Moje zmiany}
+\begin{frame}\frametitle{Idea}
+\begin{itemize}
+	\item<1-> Zamiast wektora dla każdego słowa -- wektor dla każdej formy bazowej i gramatycznej (tagset)
+	\item<2-> Wektor słowa = wektor formy bazowej + wektor tagsetu
+	\item<3-> Trzeba uzyskać rozbicie każdego słowa na formę bazową i tagset oraz zmodyfikować odpowiednio model
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Uzyskiwanie rozbicia}
+\begin{itemize}
+	\item<1-> Rozbicie można uzyskać wykorzystując słownik morfosyntaktyczny, np. Polimorfologik\\
+				\centerline{\texttt{kot;kotami;subst:pl:inst:m1+subst:pl:inst:m2}}
+	\item<2-> Skrypt znajduje formy bazowe i tagsety dla każdego słowa i zapisuje je w osobnym pliku
+	\item<3-> Jeśli słowo nie zostało znalezione w Polimorfologiku -- pozostaje swoją własną formą bazową, dostaje pusty, wspólny tagset
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Zmiana w modelu}
+\begin{itemize}
+	\item<1-> Wektor słowa = wektor formy bazowej + wektor tagsetu
+	\item<2-> Nowa funkcja kosztu:
+			$$
+			J^{(2)} = \sum_{i,j=1}^V f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2
+			$$
+	\item<3-> Trzeba też policzyć nową pochodną:
+			$$
+			\frac{\partial J_{ij}^{(2)}}{\partial w_{i,k}} = \text{fdiff} \cdot (\tilde{w}_{j,k} + \tilde{v}_{j,k})
+			$$
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Zalety nowego modelu}
+\begin{itemize}
+	\item<1-> Ułatwienie rozróżniania zależności semantycznych i syntaktycznych
+	\item<2-> Lepsze wykorzystanie informacji dla rzadkich słów -- wystąpienia są ze sobą powiązane niezależnie od formy gramatycznej
+	\item<3-> W zależności od potrzeb możemy też wykorzystać same wektory form podstawowych lub tagsetów
+	\item[~]
+	\item<4-> Wada -- nowy model ma mniej ,,swobody"
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Wektory form bazowych}
+\begin{figure}
+\includegraphics[scale=0.2]{vectors_300_bf_miesiace.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}\frametitle{Wektory tagsetów}
+\begin{figure}
+\includegraphics[scale=0.2]{vectors_300_ts_dopelniacz_m.png}
+\end{figure}
+\end{frame}
+
+\section{Testy}
+
+\begin{frame}\frametitle{Szczegóły uczenia}
+\begin{itemize}
+	\item<1-> Korpus -- zrzut polskiej wikipedii z 2016 roku
+	\item<2-> Słownik morfosyntaktyczny -- Polimorfologik 2.1
+	\item<3-> Algorytm uczący -- AdaGrad
+\end{itemize}
+\end{frame}
+
+\subsection{Analogie słów}
+\begin{frame}\frametitle{Test analogii słów}
+\begin{itemize}
+	\item<1-> Najbliższym wektorem do \textit{vector(,,king") - vector(,,man") + vector(,,woman")} powinien być \textit{vector(,,queen")}
+	\item<2-> Testowane różne rodzaje analogii (zarówno semantyczne jak i syntaktyczne)
+	\item<3-> Na potrzeby testowania mojego modelu przetłumaczyłem pytania testu analogii słów na polski
+	\item<4-> Porównane: wektory ,,zwykłego" GloVe, sumy wektorów form bazowych i tagsetów, sumy wektorów ,,zwykłego" GloVe, wektorów form bazowych i tagsetów
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Przykłady analogii słów}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ | c || c | c || c | c | }\hline
+Typ analogii & \multicolumn{2}{c ||}{Para 1} & \multicolumn{2}{c|}{Para 2} \\ \hline
+Popularne stolice & Ateny & Grecja & Oslo & Norwegia \\
+Wszystkie stolice & Astana & Kazachstan & Harare & Zimbabwe \\
+Waluty & Angola & kwanza & Iran & rial \\
+Miasto w stanie & Chicago & Illinois & Stockton & Kalifornia \\
+Mężczyzna-Kobieta & brat & siostra & wnuk & wnuczka \\ \hline
+Przymiotnik-przysłówek & niezwykły & niezwykle & pozorny & pozornie \\
+Przeciwieństwa & akceptowalny & nieakceptowalny & świadomy & nieświadomy \\
+Stopień wyższy & zły & gorszy & miękki & miększy \\
+Stopień najwyższy & duży & największy & bliski & najbliższy \\
+Przymiotnik narodowy & albania & albański & japonia & japoński \\
+Czas przeszły & tańczy & tańczył & zmniejsza & zmniejszał \\
+Liczba mnoga & ptak & ptaki & butelka & butelki \\
+Rodzaj czasownika & jadł & jadła & znalazł & znalazła \\
+Mianownik-dopełniacz & kalafior & kalafiora & pierwiastek & pierwiastka \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}\frametitle{Wyniki}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ | c | c | c | c | c | }
+\hline
+Model & Wymiarów & Semantyka [\%] & Syntaktyka [\%] & Razem [\%] \\ \hline
+GloVe & 50 & \underline{25.57} & 18.97 & 22.36 \\
+BF+TS & 50 & 13.92 & \underline{37.17} & \underline{25.23} \\
+BF+TS+word & 50 & 17.46 & 24.61 & 20.94 \\ \hline
+GloVe & 100 & \underline{46.47} & 25.36 & \underline{36.20} \\
+BF+TS & 100 & 22.10 & \underline{41.46} & 31.59 \\
+BF+TS+word & 100 & 31.57 & 37.77 & 34.59 \\ \hline
+GloVe & 200 & \underline{56.96} & 28.43 & 43.09 \\
+BF+TS & 200 & 21.69 & 44.21 & 32.64 \\
+BF+TS+word & 200 & 42.83 & \underline{46.24} & \textbf{44.49} \\ \hline
+GloVe & 300 & \textbf{57.64} & 28.64 & 43.54 \\
+BF+TS & 300 & 20.15 & 43.46 & 31.49 \\
+BF+TS+word & 300 & 40.97 & \textbf{48.01} & \underline{44.39} \\
+\hline
+\end{tabular}}
+\end{center}
+\end{frame}
+
+\begin{frame}\frametitle{Wyniki (c.d.)}
+\begin{itemize}
+	\item<1-> Mój model osiąga zdecydowanie lepsze wyniki w części syntaktycznej i ogółem
+	\item<2-> Niestety ma gorsze wyniki w części sematycznej -- wektory tagsetów ,,dominują" wektory form bazowych
+	\item<3-> Pomysł: sumujmy różne wektory z różnymi wagami
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Wyniki dla sum z wagami}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ | c | c | c | c | c | c | }
+\hline
+Waga BF & Waga TS & Waga GloVe & Sem. [\%] & Syn. [\%] & Razem [\%] \\ \hline
+\multicolumn{3}{| c |}{,,Zwykły" GloVe} & \textbf{57.64} & 28.64 & 43.54 \\ \hline
+0.6 & 0.4 & 0 & 14.53 & 59.27 & 36.29 \\
+0.7 & 0.3 & 0 & 11.55 & 55.31 & 32.83 \\
+0.8 & 0.2 & 0 & 9.42 & 51.18 & 29.73 \\ \hline
+0.4 & 0.3 & 0.3 & 39.22 & 57.51 & 48.11 \\
+0.3 & 0.3 & 0.4 & 51.87 & 50.53 & \textbf{51.22} \\
+0.4 & 0.2 & 0.4 & 46.68 & 49.35 & 47.98 \\
+0.4 & 0.4 & 0.2 & 30.60 & \textbf{61.57} & 45.66 \\
+\hline
+\end{tabular}}
+\end{frame}
+
+\begin{frame}\frametitle{Wyniki dla sum z wagami (c.d.)}
+\begin{itemize}
+	\item<1-> Niestety najlepszy wynik w części semantycznej nadal ,,zwykły" GloVe
+	\item<2-> Zdecydowana poprawa dla części syntaktycznej i całości, poprawa części semantycznej względem zwykłych słów
+	\item<3-> Wyrównanie wyników części semantycznej i syntaktycznej -- balans
+\end{itemize}
+\end{frame}
+
+\subsection{Słowosieć}
 
 \end{document}
