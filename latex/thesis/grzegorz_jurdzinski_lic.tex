@@ -97,7 +97,7 @@ Authors of GloVe were using the following weighting function:
 \begin{equation}\label{weighting_function}
 f(x) = 
 	\begin{cases}
-	    (x/x_{\max})^\alpha	&	\text{if } x < x_{\max} \\
+	    (x/x_{\max})^\alpha		&	\text{if } x < x_{\max} \\
     	1					&	\text{otherwise}
 	\end{cases}
 \end{equation}
@@ -122,12 +122,12 @@ The main idea of my extension of GloVe model is to replace word vectors with vec
 \subsection{Obtaining base forms and tagsets for words}
 For obtaining base forms and tagsets for words I have used the morphosyntactic dictionary Polimorfologik \citep{milkowski2016polimorfologik}. For each word it defines its base form and a set of tags describing its syntactic form. If its ambiguous, several tagsets, separated with plus sign, are defined. An example line of Polimorfologik looks like this:\\
 \centerline{\texttt{kot;kotami;subst:pl:inst:m1+subst:pl:inst:m2}}
-where columns are separated with semicolon, the first column is the base form, the second is the word and the third is set of tagsets describing word's possible syntactic forms.
+The first column is the base form, the second is the word and the third is the set of tagsets describing word's possible syntactic forms, where columns are separated with semicolon.
 
 I have prepared scripts extracting base forms and tagsets for words from vocabulary, putting them in separate files and creating a file that for each word contains line with its base form and tagset. For words that were not found in the Polimorfologik I have the word itself to be its base form and assigned an empty grammatical tag. Therefore all unknown words are assigned to the same grammatical tagset. Please note that this doesn't preclude learning correct embeddings for words not found in Polimorfologik -- in fact, since the base form of such words is unique their embedding is not shared with other words and the model is free to place them whenever is appropriate in the embedding space so the results for these words should be similar to the regular GloVe.
 
 \subsection{Learning separate vectors}
-Introducing separate vectors for base forms and tagsets required changes in model. First denote $J_{ij}$ as single element of a sum from equation \ref{cost_function} for words $i$ and $j$. Let $\text{fdiff} = f \left( X_{ij} \right) \left( w_i^T \tilde{w}_k + b_i + \tilde{b}_k - \log X_{ik} \right)$ and $w_{i,k}$ be $k^{th}$ element of vector $w_i$. Then we have
+Introducing separate vectors for base forms and tagsets required changes in model. First denote $J_{ij}$ as single element of a sum from equation \ref{cost_function} for words $i$ and $j$. Let $\text{fdiff} = f \left( X_{ij} \right) ( w_i^T \tilde{w}_j + b_i + \tilde{b}_j - \log X_{ij} )$ and $w_{i,k}$ be $k^{th}$ element of vector $w_i$. Then we have
 \begin{equation}\label{derivative_original}
 \begin{split}
 & \frac{\partial J_{ij}}{\partial w_{i,k}} = \frac{\partial}{\partial w_{i,k}} f(X_{ij})(w_i^T \tilde{w}_j + b_i + \tilde{b}_j + \log X_{ij})^2 \\
@@ -143,7 +143,7 @@ J^{(2)} = \sum_{i,j=1}^V f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) +
 \end{equation}
 where $w_i$ and $v_i$ are vectors of base form and tagset of word $i$ (analogically for context word and biases).
 
-Let $J_{ij}^{(2)}$ be analogical to $J_{ij}$ for equation \ref{cost_function_my}. Than we have:
+Let $J_{ij}^{(2)}$ be analogical to $J_{ij}$ for equation \ref{cost_function_my} and $\text{fdiff}$ to the previous definition. Than we have:
 \begin{equation}\label{derivative_my}
 \begin{split}
 & \frac{\partial J_{ij}^{(2)}}{\partial w_{i,k}} = \frac{\partial}{\partial w_{i,k}} f(X_{ij}) ( (w_i + v_i)^T (\tilde{w}_j + \tilde{v}_j) + (b_i^w + b_i^v) + (\tilde{b}_j^w + \tilde{b}_j^v) + \log X_{ij} )^2 \\
