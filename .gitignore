@@ -6,3 +6,14 @@ not_found2.txt
 
 polimorfologik/*
 nobackup/*
+
+# Added during the 2026 cleanup
+# stray outputs, editor backups and LaTeX byproducts (no longer tracked)
+GloVe/.bin
+*~
+*.dvi
+*.nav
+*.snm
+.ipynb_checkpoints/
+# output of the root Makefile (make demo)
+/build/
