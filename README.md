@@ -8,7 +8,7 @@ An extension of Stanford's [GloVe](https://nlp.stanford.edu/projects/glove/) tha
 
 ![Month names in different grammatical cases, placed by their base-form vectors only](latex/thesis/vectors_bf_miesiace.png)
 
-*t-SNE projection of month names in mixed grammatical cases (e.g. *stycznia* = "of January", *grudniu* = "in December"), placed by their base-form vectors only. Figure from the thesis.*
+t-SNE projection of month names in mixed grammatical cases (e.g. *stycznia* "of January", *grudniu* "in December"), placed by their base-form vectors only. Figure from the thesis.
 
 ## About
 
