@@ -15,3 +15,5 @@ GloVe/.bin
 *.nav
 *.snm
 .ipynb_checkpoints/
+# output of the root Makefile (make demo)
+/build/
